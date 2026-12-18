@@ -1,0 +1,2111 @@
+<!DOCTYPE html>
+<html lang="kn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<meta name="description" content="JANASEVA 360 - Citizen services, jobs, AI career guidance and scholarships in Kannada and English.">
+<title>JANASEVA 360 | Citizen Services, Jobs & Career Guidance</title>
+
+<style>
+:root {
+  --bg: #eef5fc;
+  --surface: #ffffff;
+  --surface-soft: #f4f8ff;
+  --primary: #1d4ed8;
+  --primary-dark: #102a56;
+  --accent: #0f766e;
+  --text: #1e293b;
+  --muted: #475569;
+  --border: #cbd5e1;
+  --tip-bg: #ecfdf5;
+  --tip-text: #065f46;
+  --warn-bg: #fef3c7;
+  --warn-border: #f59e0b;
+  --warn-text: #78350f;
+  --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+}
+
+body.dark {
+  --bg: #0f172a;
+  --surface: #1e293b;
+  --surface-soft: #263449;
+  --primary: #60a5fa;
+  --primary-dark: #93c5fd;
+  --accent: #14b8a6;
+  --text: #f1f5f9;
+  --muted: #cbd5e1;
+  --border: #334155;
+  --tip-bg: #064e3b;
+  --tip-text: #d1fae5;
+  --warn-bg: #451a03;
+  --warn-border: #d97706;
+  --warn-text: #fde68a;
+  --shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Arial, sans-serif;
+  background:
+    linear-gradient(rgba(238, 245, 252, 0.84), rgba(238, 245, 252, 0.90)),
+    url('hero-bg.jpg') center / cover fixed no-repeat;
+  background-color: var(--bg);
+  color: var(--text);
+  line-height: 1.65;
+  transition: background 0.25s, color 0.25s;
+}
+
+body.dark {
+  background:
+    linear-gradient(rgba(15, 23, 42, 0.86), rgba(15, 23, 42, 0.92)),
+    url('hero-bg.jpg') center / cover fixed no-repeat;
+  background-color: var(--bg);
+}
+
+header {
+  background:
+    linear-gradient(135deg, rgba(15, 23, 42, 0.72), rgba(29, 78, 216, 0.56), rgba(14, 165, 233, 0.50)),
+    url('hero-bg.jpg') center 62% / cover no-repeat;
+  color: #ffffff;
+  text-align: center;
+  padding: 54px 18px 44px;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.38);
+}
+
+.logo {
+  font-size: 34px;
+  font-weight: 900;
+  letter-spacing: 1.5px;
+}
+
+header h1 {
+  font-size: clamp(22px, 4.5vw, 36px);
+  margin: 10px 0 8px;
+}
+
+header p {
+  color: #e0f2fe;
+  margin: 4px 0;
+}
+
+.header-actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.pill-btn {
+  background: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 999px;
+  padding: 9px 18px;
+  font-size: 14px;
+  font-weight: 600;
+  backdrop-filter: blur(4px);
+}
+
+.pill-btn:hover {
+  background: rgba(255, 255, 255, 0.28);
+}
+
+nav {
+  background: #0f172a;
+  padding: 12px 14px;
+  text-align: center;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+}
+
+nav a {
+  color: #f8fafc;
+  text-decoration: none;
+  margin: 0 12px;
+  font-weight: 600;
+  font-size: 14px;
+  padding: 5px 8px;
+  border-radius: 6px;
+  transition: background 0.2s;
+}
+
+nav a:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.container {
+  max-width: 1120px;
+  margin: auto;
+  padding: 26px 16px;
+}
+
+.section-title {
+  color: var(--primary-dark);
+  text-align: center;
+  margin-bottom: 8px;
+  font-size: clamp(22px, 3vw, 28px);
+}
+
+.subtitle {
+  text-align: center;
+  color: var(--muted);
+  margin-bottom: 22px;
+}
+
+.hero {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 26px 22px;
+  text-align: center;
+  box-shadow: var(--shadow);
+}
+
+.stats-row {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.stat-chip {
+  background: var(--surface-soft);
+  color: var(--primary-dark);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.search-wrap {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  max-width: 680px;
+  margin: 14px auto;
+}
+
+.search {
+  width: 100%;
+  padding: 14px 16px;
+  border: 2px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  border-radius: 12px;
+  font-size: 16px;
+}
+
+.search:focus {
+  outline: none;
+  border-color: var(--primary);
+}
+
+.clear-btn {
+  background: var(--surface);
+  color: var(--muted);
+  border: 1px solid var(--border);
+  padding: 13px 15px;
+  border-radius: 12px;
+}
+
+.clear-btn:hover {
+  background: var(--surface-soft);
+  color: var(--text);
+}
+
+.category-bar {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 14px 0 8px;
+}
+
+.cat-btn {
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 8px 15px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.cat-btn:hover {
+  border-color: var(--primary);
+  background: var(--surface-soft);
+}
+
+.cat-btn.active {
+  background: var(--primary);
+  color: #ffffff;
+  border-color: var(--primary);
+}
+
+input, select, textarea {
+  font-family: inherit;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 18px;
+  margin-top: 22px;
+}
+
+.service-card {
+  background: var(--surface);
+  padding: 20px;
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.service-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--primary);
+}
+
+.card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.service-icon { font-size: 32px; }
+
+.cat-badge {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--surface-soft);
+  color: var(--primary-dark);
+  border: 1px solid var(--border);
+}
+
+.service-card h3 {
+  color: var(--primary-dark);
+  margin: 4px 0 8px;
+  font-size: 18px;
+}
+
+.service-desc {
+  color: var(--muted);
+  font-size: 13.5px;
+  margin: 0 0 16px;
+  flex-grow: 1;
+}
+
+button {
+  border: none;
+  cursor: pointer;
+  background: var(--primary);
+  color: #ffffff;
+  padding: 11px 16px;
+  border-radius: 10px;
+  font-size: 14.5px;
+  font-weight: 700;
+  transition: opacity 0.2s, background 0.2s;
+}
+
+button:hover { opacity: 0.92; }
+
+.service-card button { width: 100%; }
+
+.helplines {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 24px;
+  margin-top: 32px;
+  box-shadow: var(--shadow);
+}
+
+.helpline-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.helpline-item {
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px;
+  text-align: center;
+}
+
+.helpline-item strong {
+  display: block;
+  color: var(--primary-dark);
+  font-size: 14px;
+  margin-bottom: 4px;
+}
+
+.helpline-item a {
+  color: var(--primary);
+  font-size: 18px;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.helpline-item a:hover { text-decoration: underline; }
+
+.comments {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 25px;
+  margin-top: 30px;
+  box-shadow: var(--shadow);
+}
+
+.comments input, .comments textarea {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid var(--border);
+  background: var(--surface-soft);
+  color: var(--text);
+  border-radius: 10px;
+  margin: 8px 0;
+  font-size: 15px;
+}
+
+.comment-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.secondary-btn {
+  background: var(--surface-soft);
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+
+.secondary-btn:hover {
+  background: var(--border);
+}
+
+.comment {
+  background: var(--surface-soft);
+  padding: 14px 16px;
+  border-radius: 12px;
+  margin-top: 12px;
+  border-left: 4px solid var(--primary);
+  overflow-wrap: anywhere;
+}
+
+.comment p { margin: 6px 0 0; }
+
+.disclaimer {
+  background: var(--warn-bg);
+  color: var(--warn-text);
+  border-left: 5px solid var(--warn-border);
+  padding: 20px;
+  border-radius: 12px;
+  margin-top: 30px;
+}
+
+.disclaimer h3 { margin-top: 0; }
+
+.creators {
+  text-align: center;
+  padding: 45px 20px;
+  margin-top: 35px;
+  color: #ffffff;
+  background: linear-gradient(135deg, #0f172a, #1e3a8a, #0f766e);
+  position: relative;
+  overflow: hidden;
+}
+
+.creators h2 { font-size: 28px; }
+
+.creator-names {
+  font-size: 23px;
+  font-weight: bold;
+  color: #86efac;
+}
+
+.creator-card {
+  display: inline-block;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 15px;
+  padding: 16px 28px;
+  margin: 10px;
+}
+
+footer {
+  background: #091124;
+  color: #e2e8f0;
+  padding: 22px 16px;
+  text-align: center;
+}
+
+main, section[id] {
+  scroll-margin-top: 68px;
+}
+
+.hidden { display: none !important; }
+
+/* Modal styles */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.65);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 100;
+  backdrop-filter: blur(3px);
+}
+
+.modal-card {
+  background: var(--surface);
+  color: var(--text);
+  width: 100%;
+  max-width: 760px;
+  max-height: 90vh;
+  overflow-y: auto;
+  border-radius: 18px;
+  padding: 26px;
+  border: 1px solid var(--border);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+  position: relative;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 12px;
+  margin-bottom: 16px;
+}
+
+.modal-header h2 {
+  margin: 0;
+  color: var(--primary-dark);
+  font-size: clamp(20px, 4vw, 26px);
+}
+
+.close-btn {
+  background: var(--surface-soft);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 8px 13px;
+  font-size: 16px;
+  line-height: 1;
+}
+
+.modal-section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 18px 0 8px;
+}
+
+.modal-section-head h3, .modal-card h3 {
+  margin: 16px 0 8px;
+  color: var(--primary-dark);
+}
+
+.modal-section-head h3 { margin: 0; }
+
+.progress-pill {
+  font-size: 12.5px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--tip-bg);
+  color: var(--tip-text);
+}
+
+.checklist {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.checklist li {
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 12px;
+  margin-bottom: 8px;
+}
+
+.checklist label {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  cursor: pointer;
+}
+
+.checklist input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  margin-top: 3px;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.checklist input:checked + span {
+  text-decoration: line-through;
+  opacity: 0.72;
+}
+
+.steps {
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  padding: 14px 24px;
+  border-radius: 12px;
+}
+
+.steps li { padding: 4px 0; }
+
+.tip {
+  background: var(--tip-bg);
+  color: var(--tip-text);
+  padding: 14px 16px;
+  border-radius: 12px;
+  margin-top: 18px;
+}
+
+.modal-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.official-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1 1 220px;
+  background: var(--accent);
+  color: #ffffff;
+  padding: 12px 18px;
+  border-radius: 10px;
+  text-decoration: none;
+  font-weight: 700;
+  text-align: center;
+}
+
+.official-link:hover { opacity: 0.92; }
+
+@media(max-width:600px) {
+  nav a { margin: 4px; display: inline-block; }
+  header { padding: 30px 12px; }
+  .container { padding: 16px 12px; }
+  .modal-card { padding: 18px; }
+}
+
+@media print {
+  body.modal-open > *:not(#serviceModal) {
+    display: none !important;
+  }
+  .modal-backdrop {
+    position: static;
+    background: none;
+    padding: 0;
+  }
+  .modal-card {
+    max-height: none;
+    box-shadow: none;
+    border: none;
+  }
+  .close-btn, .modal-actions {
+    display: none !important;
+  }
+}
+
+/* JANASEVA 360 AI pages */
+.home-choice-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;margin:24px 0}
+.home-choice{display:flex;flex-direction:column;gap:8px;text-align:left;background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:16px;padding:22px;box-shadow:var(--shadow);cursor:pointer;min-height:150px;transition:transform .2s,border-color .2s}
+.home-choice:hover{transform:translateY(-3px);border-color:var(--primary)}
+.home-choice .choice-icon{font-size:32px}.home-choice strong{font-size:19px;color:var(--primary-dark)}.home-choice span:last-child{color:var(--muted);font-size:14px}
+.ai-page{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:24px;margin:20px 0;box-shadow:var(--shadow)}
+.ai-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;max-width:760px;margin:18px auto}
+.ai-field{display:flex;flex-direction:column;gap:6px}.ai-field.full{grid-column:1/-1}.ai-field label{font-weight:700;color:var(--text)}
+.ai-field input,.ai-field select{width:100%;padding:12px 13px;border:1px solid var(--border);border-radius:10px;background:var(--surface);color:var(--text);font:inherit}
+.ai-submit,.ai-back{border:0;border-radius:10px;padding:12px 18px;font-weight:700;cursor:pointer}.ai-submit{background:var(--primary);color:#fff}.ai-back{background:var(--surface-soft);color:var(--text);border:1px solid var(--border)}
+.ai-result{white-space:pre-wrap;line-height:1.75;background:var(--surface-soft);border:1px solid var(--border);border-radius:12px;padding:18px;margin-top:18px;overflow-wrap:anywhere}
+.ai-status{color:var(--muted);font-size:14px;margin-top:12px}.ai-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+@media(max-width:650px){.ai-form{grid-template-columns:1fr}.ai-field.full{grid-column:auto}.ai-page{padding:17px}}
+
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">🌐 JANASEVA 360</div>
+  <h1 id="mainTitle">
+    All Government Services, One Easy Destination.
+  </h1>
+  <p id="mainSubtitle">
+    Your Digital Guide to Government Documents, Scholarships & Jobs
+  </p>
+  <p id="headerTagline">ನಿಮ್ಮ ಎಲ್ಲಾ ಸರ್ಕಾರಿ ಸೇವೆಗಳ ಮಾಹಿತಿ ಒಂದೇ ಸ್ಥಳದಲ್ಲಿ</p>
+  <div class="header-actions">
+    <button type="button" class="pill-btn" onclick="toggleLanguage()" id="langButton">
+      🌐 English
+    </button>
+    <button type="button" class="pill-btn" onclick="toggleTheme()" id="themeButton">
+      🌙 ಡಾರ್ಕ್ ಮೋಡ್
+    </button>
+  </div>
+</header>
+
+<nav>
+  <a href="#home" id="navHome" onclick="showPage('home');return false;">🏠 Home</a>
+  <a href="#services" id="navServices" onclick="showPage('services');return false;">📄 Services</a>
+  <a href="#jobs" onclick="showPage('jobs');return false;">💼 Jobs</a>
+  <a href="#career" onclick="showPage('career');return false;">🧭 Career Plan</a>
+  <a href="#scholarships" onclick="showPage('scholarships');return false;">🎓 Scholarships</a>
+  <a href="#helplines" id="navHelplines" onclick="showPage('home');document.getElementById('helplines').scrollIntoView();return false;">📞 Helplines</a>
+  <a href="#comments" id="navComments" onclick="showPage('home');document.getElementById('comments').scrollIntoView();return false;">💬 Feedback</a>
+</nav>
+
+<main class="container" id="home">
+
+<section class="hero">
+  <h2 class="section-title" id="welcomeTitle">
+    Welcome to JANASEVA 360!
+  </h2>
+  <p id="welcomeText">
+    Find government services, required documents, application
+    procedures and official websites easily.
+  </p>
+  <p id="heroTagline">💙 Simple • Helpful • Easy to Use</p>
+  <div class="stats-row">
+    <span class="stat-chip" id="statServices">📋 16 ಸರ್ಕಾರಿ ಸೇವೆಗಳು</span>
+    <span class="stat-chip" id="statOfficial">🔒 ಅಧಿಕೃತ ಪೋರ್ಟಲ್ ಲಿಂಕ್‌ಗಳು</span>
+    <span class="stat-chip" id="statBilingual">🌐 ಕನ್ನಡ & English</span>
+  </div>
+</section>
+
+<section id="homeDashboard">
+  <h2 class="section-title">Explore JANASEVA 360</h2>
+  <p class="subtitle">Choose a service to continue. AI recommendations are generated from the details you provide.</p>
+  <div class="home-choice-grid">
+    <button class="home-choice" type="button" onclick="showPage('services')"><span class="choice-icon">📄</span><strong>Services</strong><span>Government services, documents, application steps and official links.</span></button>
+    <button class="home-choice" type="button" onclick="showPage('jobs')"><span class="choice-icon">💼</span><strong>Jobs</strong><span>Find job opportunities suited to your age, location and preferences.</span></button>
+    <button class="home-choice" type="button" onclick="showPage('career')"><span class="choice-icon">🧭</span><strong>Career Plan</strong><span>Explore education paths, courses, exams and skills for your goal.</span></button>
+    <button class="home-choice" type="button" onclick="showPage('scholarships')"><span class="choice-icon">🎓</span><strong>Scholarships</strong><span>Discover scholarships that may match your qualification and age.</span></button>
+  </div>
+</section>
+
+<section id="jobsPage" class="ai-page hidden">
+  <button class="ai-back" type="button" onclick="showPage('home')">← Back to Home</button>
+  <h2 class="section-title">💼 AI Job Finder</h2>
+  <p class="subtitle">Enter your details to get job suggestions from Gemini AI.</p>
+  <form class="ai-form" onsubmit="submitAIForm(event,'jobs')">
+    <div class="ai-field"><label for="jobName">Name</label><input id="jobName" maxlength="70" required autocomplete="name" placeholder="Enter your name"></div>
+    <div class="ai-field"><label for="jobAge">Age</label><input id="jobAge" type="number" min="14" max="100" required placeholder="Enter your age"></div>
+    <div class="ai-field"><label for="jobPlace">Place / District</label><input id="jobPlace" maxlength="100" required placeholder="e.g. Kundapura, Udupi"></div>
+    <div class="ai-field"><label for="jobType">Preferred Job Type (optional)</label><select id="jobType"><option value="Any suitable job">Any suitable job</option><option>Government</option><option>Private</option><option>Work from home</option><option>Part-time</option><option>Apprenticeship</option></select></div>
+    <div class="ai-field full"><button class="ai-submit" type="submit">✨ Find Suitable Jobs</button></div>
+  </form>
+  <div id="jobsStatus" class="ai-status" aria-live="polite"></div><div id="jobsResult" class="ai-result hidden"></div>
+</section>
+
+<section id="careerPage" class="ai-page hidden">
+  <button class="ai-back" type="button" onclick="showPage('home')">← Back to Home</button>
+  <h2 class="section-title">🧭 AI Career Plan</h2>
+  <p class="subtitle">Tell us your goal and Gemini AI will suggest a learning and career route.</p>
+  <form class="ai-form" onsubmit="submitAIForm(event,'career')">
+    <div class="ai-field"><label for="careerName">Name</label><input id="careerName" maxlength="70" required autocomplete="name" placeholder="Enter your name"></div>
+    <div class="ai-field"><label for="careerAge">Age</label><input id="careerAge" type="number" min="10" max="100" required placeholder="Enter your age"></div>
+    <div class="ai-field full"><label for="careerGoal">Desired Career</label><input id="careerGoal" maxlength="120" required placeholder="e.g. Doctor, Teacher, Software Developer"></div>
+    <div class="ai-field full"><button class="ai-submit" type="submit">✨ Create My Career Plan</button></div>
+  </form>
+  <div id="careerStatus" class="ai-status" aria-live="polite"></div><div id="careerResult" class="ai-result hidden"></div>
+</section>
+
+<section id="scholarshipsPage" class="ai-page hidden">
+  <button class="ai-back" type="button" onclick="showPage('home')">← Back to Home</button>
+  <h2 class="section-title">🎓 AI Scholarship Finder</h2>
+  <p class="subtitle">Find scholarship options that may match your profile.</p>
+  <form class="ai-form" onsubmit="submitAIForm(event,'scholarships')">
+    <div class="ai-field"><label for="scholarName">Name</label><input id="scholarName" maxlength="70" required autocomplete="name" placeholder="Enter your name"></div>
+    <div class="ai-field"><label for="scholarAge">Age</label><input id="scholarAge" type="number" min="5" max="100" required placeholder="Enter your age"></div>
+    <div class="ai-field full"><label for="scholarQualification">Qualification / Current Class</label><input id="scholarQualification" maxlength="120" required placeholder="e.g. 10th, PUC, Diploma, Degree"></div>
+    <div class="ai-field full"><button class="ai-submit" type="submit">✨ Find Matching Scholarships</button></div>
+  </form>
+  <div id="scholarshipsStatus" class="ai-status" aria-live="polite"></div><div id="scholarshipsResult" class="ai-result hidden"></div>
+</section>
+
+<section id="services">
+
+  <h2 class="section-title" id="servicesTitle">
+    📋 Explore Government Services
+  </h2>
+
+  <p class="subtitle" id="servicesSubtitle">
+    Select a service to view its documents and application guide.
+  </p>
+
+  <div class="search-wrap">
+    <input class="search" id="searchBox"
+      placeholder="🔍 Search services..."
+      oninput="renderServices()">
+    <button type="button" class="clear-btn hidden" id="clearSearchBtn" onclick="clearSearch()">✕</button>
+  </div>
+
+  <div class="category-bar" id="categoryBar"></div>
+
+  <div class="grid" id="serviceGrid"></div>
+
+</section>
+
+<section class="helplines" id="helplines">
+  <h2 class="section-title" id="helplineTitle">📞 Important Helplines</h2>
+  <p class="subtitle" id="helplineSubtitle">Quick toll-free & citizen support numbers</p>
+  <div class="helpline-grid" id="helplineGrid"></div>
+</section>
+
+<section class="comments" id="comments">
+
+  <h2 class="section-title" id="commentTitle">
+    💬 Share Your Feedback
+  </h2>
+
+  <p id="commentSubtitle">
+    Your suggestions help us improve JANASEVA 360.
+    Share your experience with us!
+  </p>
+
+  <input id="visitorName" maxlength="50"
+    placeholder="Enter your name">
+
+  <textarea id="visitorComment" rows="4" maxlength="500"
+    placeholder="Write your feedback or suggestion..."></textarea>
+
+  <div class="comment-actions">
+    <button type="button" onclick="addComment()" id="commentButton">
+      ✉️ Submit Feedback
+    </button>
+    <button type="button" class="secondary-btn hidden" onclick="clearComments()" id="clearCommentsButton">
+      🗑️ Clear All
+    </button>
+  </div>
+
+  <h3 id="recentTitle">🌟 Recent Feedback</h3>
+
+  <div id="commentList"></div>
+
+  <p style="font-size:12px;color:var(--muted)" id="commentNote">
+    Feedback is stored locally in this browser. It is not publicly shared.
+  </p>
+
+</section>
+
+<section class="disclaimer">
+  <h3 id="disclaimerTitle">⚠️ Important Disclaimer</h3>
+
+  <p id="disclaimerText">
+    JANASEVA 360 is an independent information guide and is not an
+    official government website or government department.
+    Information is provided for general guidance only.
+    Government rules, eligibility, documents, fees and deadlines
+    may change. Always verify the latest details on the relevant
+    official government portal before applying.
+  </p>
+</section>
+
+</main>
+
+<div class="modal-backdrop hidden" id="serviceModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" onclick="handleModalBackdrop(event)">
+  <div class="modal-card">
+    <div class="modal-header">
+      <h2 id="modalTitle"></h2>
+      <button type="button" class="close-btn" onclick="closeModal()" aria-label="Close">✕</button>
+    </div>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<section class="creators">
+  <div style="font-size:35px">🌿 🌳 🍃</div>
+
+  <h2 id="creatorTitle">🌱 Meet the Creators</h2>
+
+  <p id="creatorSubtitle">
+    Created with passion, knowledge and a vision to help everyone.
+  </p>
+
+  <div class="creator-card">
+    <div style="font-size:35px">👨‍💻</div>
+    <div class="creator-names">Tharun</div>
+  </div>
+
+  <div class="creator-card">
+    <div style="font-size:35px">👩‍💻</div>
+    <div class="creator-names">Shreyanka</div>
+  </div>
+
+  <h3 id="creatorMessage">
+    🌳 Growing Together • Helping Everyone • Making Information Easy
+  </h3>
+
+  <p id="creatorThanks">💚 Thank you for visiting JANASEVA 360!</p>
+  <div style="font-size:30px">🌿 🌼 🌳</div>
+</section>
+
+<footer>
+  <p>© 2026 JANASEVA 360 | Tharun & Shreyanka</p>
+  <p id="footerText">
+    All Government Services, One Easy Destination.
+  </p>
+  <p id="footerGuide">Independent Public Information Guide</p>
+</footer>
+
+<script>
+
+let language = (() => {
+ try {
+  const saved = localStorage.getItem("janaseva360Lang");
+  return saved === "en" || saved === "kn" ? saved : "kn";
+ } catch {
+  return "kn";
+ }
+})();
+
+let activeCategory = "all";
+let isDark = (() => {
+ try {
+  return localStorage.getItem("janaseva360Theme") === "dark";
+ } catch {
+  return false;
+ }
+})();
+
+const services = [
+
+{
+ id:"passport", icon:"🛂", category:"identity",
+ kn:"ಹೊಸ ಪಾಸ್‌ಪೋರ್ಟ್",
+ en:"New Passport",
+ purpose:{
+  kn:"ವಿದೇಶ ಪ್ರಯಾಣಕ್ಕಾಗಿ ಪಾಸ್‌ಪೋರ್ಟ್ ಪಡೆಯಲು.",
+  en:"To obtain a passport for international travel."
+ },
+ docs:{
+  kn:["ವಿಳಾಸದ ಪುರಾವೆ","ಜನ್ಮ ದಿನಾಂಕದ ಪುರಾವೆ","ಆಧಾರ್ ಅಥವಾ ಇತರ ಗುರುತಿನ ದಾಖಲೆ","ಅಗತ್ಯವಿರುವ ಇತರ ದಾಖಲೆಗಳು"],
+  en:["Address proof","Date of birth proof","Aadhaar or other identity proof","Other documents as applicable"]
+ },
+ steps:{
+  kn:["Passport Seva ವೆಬ್‌ಸೈಟ್ ತೆರೆಯಿರಿ","ನೋಂದಣಿ ಮಾಡಿ Login ಆಗಿ","ಹೊಸ ಪಾಸ್‌ಪೋರ್ಟ್ ಅರ್ಜಿ ಭರ್ತಿ ಮಾಡಿ","ಶುಲ್ಕ ಪಾವತಿಸಿ ಮತ್ತು Appointment ಪಡೆಯಿರಿ","ಅಗತ್ಯ ದಾಖಲೆಗಳೊಂದಿಗೆ ಹಾಜರಾಗಿ"],
+  en:["Visit Passport Seva","Register and log in","Fill in the new passport application","Pay the fee and book an appointment","Visit with the required documents"]
+ },
+ url:"https://www.passportindia.gov.in/",
+ tip:{
+  kn:"ಅರ್ಜಿ ಸಲ್ಲಿಸುವ ಮೊದಲು ಹೆಸರು ಮತ್ತು ಜನ್ಮ ದಿನಾಂಕ ಪರಿಶೀಲಿಸಿ.",
+  en:"Check your name and date of birth carefully before applying."
+ }
+},
+
+{
+ id:"pan", icon:"💳", category:"identity",
+ kn:"PAN Card",
+ en:"PAN Card",
+ purpose:{
+  kn:"ತೆರಿಗೆ ಮತ್ತು ಹಣಕಾಸು ವ್ಯವಹಾರಗಳಿಗೆ PAN ಅಗತ್ಯವಾಗಬಹುದು.",
+  en:"PAN is used for tax and various financial transactions."
+ },
+ docs:{
+  kn:["ಗುರುತಿನ ಪುರಾವೆ","ವಿಳಾಸದ ಪುರಾವೆ","ಜನ್ಮ ದಿನಾಂಕದ ಪುರಾವೆ","ಮೊಬೈಲ್ ಸಂಖ್ಯೆ"],
+  en:["Identity proof","Address proof","Date of birth proof","Mobile number"]
+ },
+ steps:{
+  kn:["ಅಧಿಕೃತ PAN ಸೇವೆಯನ್ನು ತೆರೆಯಿರಿ","ಹೊಸ PAN ಅರ್ಜಿ ಆಯ್ಕೆಮಾಡಿ","ವೈಯಕ್ತಿಕ ವಿವರಗಳನ್ನು ನಮೂದಿಸಿ","ಅಗತ್ಯ ದಾಖಲೆ ಮತ್ತು ಶುಲ್ಕ ಪೂರ್ಣಗೊಳಿಸಿ","ಅರ್ಜಿಯ ಸ್ಥಿತಿ ಪರಿಶೀಲಿಸಿ"],
+  en:["Visit an official PAN service","Choose new PAN application","Enter personal details","Complete document and fee requirements","Track your application"]
+ },
+ url:"https://www.incometax.gov.in/",
+ tip:{
+  kn:"ಆಧಾರ್‌ನಲ್ಲಿರುವ ವಿವರಗಳಿಗೆ ಹೊಂದುವಂತೆ ವಿವರಗಳನ್ನು ನಮೂದಿಸಿ.",
+  en:"Ensure your details match your supporting documents."
+ }
+},
+
+{
+ id:"aadhaar", icon:"🪪", category:"identity",
+ kn:"ಆಧಾರ್ ಸೇವೆಗಳು",
+ en:"Aadhaar Services",
+ purpose:{
+  kn:"ಆಧಾರ್ ವಿವರಗಳನ್ನು ಪರಿಶೀಲಿಸಲು ಮತ್ತು ಲಭ್ಯವಿರುವ ನವೀಕರಣ ಸೇವೆಗಳನ್ನು ಬಳಸಲು.",
+  en:"To check Aadhaar details and access available update services."
+ },
+ docs:{
+  kn:["ಆಧಾರ್ ಸಂಖ್ಯೆ","ನೋಂದಾಯಿತ ಮೊಬೈಲ್ ಸಂಖ್ಯೆ","ನವೀಕರಣಕ್ಕೆ ಸಂಬಂಧಿಸಿದ ಪುರಾವೆ ದಾಖಲೆಗಳು"],
+  en:["Aadhaar number","Registered mobile number","Supporting documents for the requested update"]
+ },
+ steps:{
+  kn:["UIDAI ಅಧಿಕೃತ ವೆಬ್‌ಸೈಟ್ ತೆರೆಯಿರಿ","My Aadhaar ವಿಭಾಗಕ್ಕೆ ಹೋಗಿ","ಲಭ್ಯವಿರುವ ಸೇವೆ ಆಯ್ಕೆಮಾಡಿ","ಅಗತ್ಯ ಪರಿಶೀಲನೆ ಪೂರ್ಣಗೊಳಿಸಿ","ಸೇವೆಯ ಸ್ಥಿತಿ ಪರಿಶೀಲಿಸಿ"],
+  en:["Visit UIDAI","Open the My Aadhaar section","Choose an available service","Complete the required verification","Check the service status"]
+ },
+ url:"https://myaadhaar.uidai.gov.in/",
+ tip:{
+  kn:"ಎಲ್ಲಾ ನವೀಕರಣಗಳು ಆನ್‌ಲೈನ್‌ನಲ್ಲಿ ಲಭ್ಯವಿರುವುದಿಲ್ಲ; ಅಗತ್ಯವಿದ್ದರೆ Aadhaar ಕೇಂದ್ರಕ್ಕೆ ಭೇಟಿ ನೀಡಿ.",
+  en:"Not every update is available online. Visit an Aadhaar centre when required."
+ }
+},
+
+{
+ id:"scholarship", icon:"🎓", category:"welfare",
+ kn:"ವಿದ್ಯಾರ್ಥಿವೇತನ SSP / NSP",
+ en:"Scholarship SSP / NSP",
+ purpose:{
+  kn:"ಅರ್ಹ ವಿದ್ಯಾರ್ಥಿಗಳಿಗೆ ಶಿಕ್ಷಣಕ್ಕಾಗಿ ಆರ್ಥಿಕ ಸಹಾಯ ಪಡೆಯಲು.",
+  en:"To access financial assistance for eligible students."
+ },
+ docs:{
+  kn:["ವಿದ್ಯಾರ್ಥಿಯ ಆಧಾರ್","ಜಾತಿ ಮತ್ತು ಆದಾಯ ಪ್ರಮಾಣ ಪತ್ರ (ಅನ್ವಯಿಸಿದರೆ)","ಹಿಂದಿನ ವರ್ಷದ ಅಂಕಪಟ್ಟಿ","ಕಾಲೇಜು ಪ್ರವೇಶದ ವಿವರ","ಬ್ಯಾಂಕ್ ಖಾತೆ ವಿವರ","ಅಗತ್ಯವಿರುವ ಇತರ ದಾಖಲೆಗಳು"],
+  en:["Student Aadhaar","Caste and income certificate, if applicable","Previous year marks card","College admission details","Bank account details","Other required documents"]
+ },
+ steps:{
+  kn:["SSP ಅಥವಾ NSP ಅಧಿಕೃತ ಪೋರ್ಟಲ್ ತೆರೆಯಿರಿ","ವಿದ್ಯಾರ್ಥಿ ನೋಂದಣಿ ಮಾಡಿ","ವೈಯಕ್ತಿಕ ಮತ್ತು ಕಾಲೇಜು ವಿವರ ನಮೂದಿಸಿ","ಅಗತ್ಯ ದಾಖಲೆ ಅಪ್‌ಲೋಡ್ ಮಾಡಿ","ಅರ್ಜಿ ಸಲ್ಲಿಸಿ ಮತ್ತು ಸ್ಥಿತಿ ಪರಿಶೀಲಿಸಿ"],
+  en:["Visit SSP or NSP","Register as a student","Enter personal and college details","Upload required documents","Submit and track your application"]
+ },
+ url:"https://scholarships.gov.in/",
+ tip:{
+  kn:"ಪ್ರತಿ ವಿದ್ಯಾರ್ಥಿವೇತನದ ಅರ್ಹತೆ ಮತ್ತು ಕೊನೆಯ ದಿನಾಂಕವನ್ನು ಪರಿಶೀಲಿಸಿ.",
+  en:"Check the eligibility and deadline for each scholarship."
+ }
+},
+
+{
+ id:"driving", icon:"🚗", category:"identity",
+ kn:"ಚಾಲನಾ ಪರವಾನಗಿ",
+ en:"Driving Licence",
+ purpose:{
+  kn:"ಕಾನೂನುಬದ್ಧವಾಗಿ ವಾಹನ ಚಲಾಯಿಸಲು.",
+  en:"To legally drive a motor vehicle."
+ },
+ docs:{
+  kn:["ವಯಸ್ಸಿನ ಪುರಾವೆ","ವಿಳಾಸದ ಪುರಾವೆ","ಆಧಾರ್ ಅಥವಾ ಗುರುತಿನ ದಾಖಲೆ","ಅನ್ವಯಿಸಿದರೆ ವೈದ್ಯಕೀಯ ಪ್ರಮಾಣ ಪತ್ರ"],
+  en:["Age proof","Address proof","Aadhaar or identity proof","Medical certificate where applicable"]
+ },
+ steps:{
+  kn:["Parivahan ವೆಬ್‌ಸೈಟ್ ತೆರೆಯಿರಿ","Karnataka ಆಯ್ಕೆಮಾಡಿ","Learner Licence ಅರ್ಜಿ ಸಲ್ಲಿಸಿ","ಅಗತ್ಯ ಪರೀಕ್ಷೆ ಪೂರ್ಣಗೊಳಿಸಿ","ನಿಯಮಾನುಸಾರ Driving Licence ಗೆ ಅರ್ಜಿ ಸಲ್ಲಿಸಿ"],
+  en:["Visit Parivahan","Select Karnataka","Apply for Learner Licence","Complete the required test","Apply for Driving Licence as per rules"]
+ },
+ url:"https://parivahan.gov.in/",
+ tip:{
+  kn:"ವಾಹನ ವರ್ಗಕ್ಕೆ ಅನುಗುಣವಾಗಿ ವಯಸ್ಸು ಮತ್ತು ಅರ್ಹತೆ ಪರಿಶೀಲಿಸಿ.",
+  en:"Check age and eligibility requirements for your vehicle category."
+ }
+},
+
+{
+ id:"voter", icon:"🗳️", category:"identity",
+ kn:"ಮತದಾರರ ಗುರುತಿನ ಚೀಟಿ",
+ en:"Voter ID Card",
+ purpose:{
+  kn:"ಮತದಾರರಾಗಿ ನೋಂದಣಿ ಮತ್ತು ಚುನಾವಣಾ ಸೇವೆಗಳಿಗೆ.",
+  en:"For voter registration and election-related services."
+ },
+ docs:{
+  kn:["ವಯಸ್ಸಿನ ಪುರಾವೆ","ವಿಳಾಸದ ಪುರಾವೆ","ಭಾವಚಿತ್ರ","ಅಗತ್ಯವಿರುವ ಇತರ ವಿವರಗಳು"],
+  en:["Age proof","Address proof","Photograph","Other required details"]
+ },
+ steps:{
+  kn:["Voters Services Portal ತೆರೆಯಿರಿ","ಹೊಸ ನೋಂದಣಿಗೆ Form 6 ಆಯ್ಕೆಮಾಡಿ","ವಿವರಗಳನ್ನು ನಮೂದಿಸಿ","ದಾಖಲೆಗಳನ್ನು ಸಲ್ಲಿಸಿ","ಅರ್ಜಿಯ ಸ್ಥಿತಿ ಪರಿಶೀಲಿಸಿ"],
+  en:["Visit Voters Services Portal","Choose Form 6 for new registration","Enter your details","Submit supporting documents","Track your application"]
+ },
+ url:"https://voters.eci.gov.in/",
+ tip:{
+  kn:"ಹೊಸ ನೋಂದಣಿಗೆ ಅನ್ವಯಿಸುವ ವಯಸ್ಸು ಮತ್ತು ಅರ್ಹತಾ ನಿಯಮಗಳನ್ನು ಪರಿಶೀಲಿಸಿ.",
+  en:"Check the applicable age and eligibility rules for new registration."
+ }
+},
+
+{
+ id:"ration", icon:"🍚", category:"welfare",
+ kn:"ಪಡಿತರ ಚೀಟಿ",
+ en:"Ration Card",
+ purpose:{
+  kn:"ಅರ್ಹ ಕುಟುಂಬಗಳಿಗೆ ಆಹಾರ ಧಾನ್ಯ ಸೌಲಭ್ಯ ಪಡೆಯಲು.",
+  en:"For eligible households to access food distribution benefits."
+ },
+ docs:{
+  kn:["ಕುಟುಂಬದ ಸದಸ್ಯರ ಆಧಾರ್","ವಿಳಾಸದ ಪುರಾವೆ","ಕುಟುಂಬದ ವಿವರಗಳು","ಮೊಬೈಲ್ ಸಂಖ್ಯೆ","ಇತರ ದಾಖಲೆಗಳು ಅನ್ವಯಿಸಿದರೆ"],
+  en:["Family members' Aadhaar details","Address proof","Family details","Mobile number","Other documents if applicable"]
+ },
+ steps:{
+  kn:["Karnataka Ahara Portal ತೆರೆಯಿರಿ","ಲಭ್ಯವಿರುವ ಸೇವೆ ಪರಿಶೀಲಿಸಿ","ಕುಟುಂಬದ ವಿವರಗಳನ್ನು ಭರ್ತಿ ಮಾಡಿ","ಅಗತ್ಯ ದಾಖಲೆ ಸಲ್ಲಿಸಿ","ಅರ್ಜಿಯ ಸ್ಥಿತಿ ಪರಿಶೀಲಿಸಿ"],
+  en:["Visit Karnataka Ahara Portal","Check available services","Enter family details","Submit required documents","Track your application"]
+ },
+ url:"https://ahara.kar.nic.in/",
+ tip:{
+  kn:"ಹೊಸ ಅರ್ಜಿಗಳ ಲಭ್ಯತೆ ಮತ್ತು ಅರ್ಹತೆಯನ್ನು ಅಧಿಕೃತ ಪೋರ್ಟಲ್‌ನಲ್ಲಿ ಪರಿಶೀಲಿಸಿ.",
+  en:"Check new application availability and eligibility on the official portal."
+ }
+},
+
+{
+ id:"caste", icon:"📜", category:"certificates",
+ kn:"ಜಾತಿ ಮತ್ತು ಆದಾಯ ಪ್ರಮಾಣ ಪತ್ರ",
+ en:"Caste and Income Certificate",
+ purpose:{
+  kn:"ಶಿಕ್ಷಣ, ವಿದ್ಯಾರ್ಥಿವೇತನ ಮತ್ತು ಇತರ ಸರ್ಕಾರಿ ಸೌಲಭ್ಯಗಳಿಗೆ.",
+  en:"For education, scholarships and eligible government benefits."
+ },
+ docs:{
+  kn:["ಆಧಾರ್ ಕಾರ್ಡ್","ವಿಳಾಸದ ಪುರಾವೆ","ಕುಟುಂಬದ ವಿವರಗಳು","ಆದಾಯದ ಪುರಾವೆ","ಜಾತಿಗೆ ಸಂಬಂಧಿಸಿದ ದಾಖಲೆಗಳು ಅನ್ವಯಿಸಿದರೆ"],
+  en:["Aadhaar card","Address proof","Family details","Income proof","Caste-related supporting documents where applicable"]
+ },
+ steps:{
+  kn:["Nadakacheri Portal ತೆರೆಯಿರಿ","ಅಗತ್ಯ ಸೇವೆ ಆಯ್ಕೆಮಾಡಿ","ವಿವರಗಳನ್ನು ನಮೂದಿಸಿ","ದಾಖಲೆಗಳನ್ನು ಸಲ್ಲಿಸಿ","ಅರ್ಜಿಯ ಸ್ಥಿತಿ ಪರಿಶೀಲಿಸಿ"],
+  en:["Visit Nadakacheri Portal","Choose the required service","Enter your details","Submit documents","Track your application"]
+ },
+ url:"https://nadakacheri.karnataka.gov.in/",
+ tip:{
+  kn:"ಜಿಲ್ಲೆ ಮತ್ತು ಅರ್ಜಿಯ ಪ್ರಕಾರ ದಾಖಲೆಗಳ ಅವಶ್ಯಕತೆ ಬದಲಾಗಬಹುದು.",
+  en:"Document requirements may vary by district and application type."
+ }
+},
+
+{
+ id:"birth", icon:"👶", category:"certificates",
+ kn:"ಜನನ ಪ್ರಮಾಣ ಪತ್ರ",
+ en:"Birth Certificate",
+ purpose:{
+  kn:"ಜನನದ ಅಧಿಕೃತ ದಾಖಲೆ ಪಡೆಯಲು.",
+  en:"To obtain an official record of birth."
+ },
+ docs:{
+  kn:["ಆಸ್ಪತ್ರೆಯ ಜನನ ದಾಖಲೆ (ಇದ್ದರೆ)","ಪೋಷಕರ ಗುರುತಿನ ದಾಖಲೆ","ವಿಳಾಸದ ವಿವರ","ನೋಂದಣಿ ಸಂಬಂಧಿತ ದಾಖಲೆಗಳು"],
+  en:["Hospital birth record, if available","Parents' identity proof","Address details","Registration-related documents"]
+ },
+ steps:{
+  kn:["ಸಂಬಂಧಿಸಿದ ಸ್ಥಳೀಯ ನೋಂದಣಿ ಕಚೇರಿಯನ್ನು ಸಂಪರ್ಕಿಸಿ","ಜನನದ ವಿವರಗಳನ್ನು ನೀಡಿ","ಅಗತ್ಯ ದಾಖಲೆ ಸಲ್ಲಿಸಿ","ಅರ್ಜಿಯ ಪರಿಶೀಲನೆ ಪೂರ್ಣಗೊಳಿಸಿ","ಪ್ರಮಾಣ ಪತ್ರ ಪಡೆಯಿರಿ"],
+  en:["Contact the relevant local registration office","Provide birth details","Submit required documents","Complete verification","Obtain the certificate"]
+ },
+ url:"https://crsorgi.gov.in/",
+ tip:{
+  kn:"ಜನನ ನೋಂದಣಿ ಸ್ಥಳ ಮತ್ತು ದಿನಾಂಕದ ಪ್ರಕಾರ ಪ್ರಕ್ರಿಯೆ ಬದಲಾಗಬಹುದು.",
+  en:"The process may vary according to the place and date of birth."
+ }
+},
+
+{
+ id:"job", icon:"💼", category:"jobsHealth",
+ kn:"ಸರ್ಕಾರಿ ಉದ್ಯೋಗಗಳು",
+ en:"Government Jobs",
+ purpose:{
+  kn:"ಸರ್ಕಾರಿ ನೇಮಕಾತಿಗಳ ಬಗ್ಗೆ ತಿಳಿದು ಅರ್ಜಿ ಸಲ್ಲಿಸಲು.",
+  en:"To find and apply for government recruitment opportunities."
+ },
+ docs:{
+  kn:["ಆಧಾರ್ ಅಥವಾ ಗುರುತಿನ ದಾಖಲೆ","SSLC ಅಂಕಪಟ್ಟಿ","PUC ಅಥವಾ ಪದವಿ ಪ್ರಮಾಣ ಪತ್ರ","ಜಾತಿ ಪ್ರಮಾಣ ಪತ್ರ (ಅನ್ವಯಿಸಿದರೆ)","ಫೋಟೋ ಮತ್ತು ಸಹಿ"],
+  en:["Aadhaar or identity proof","SSLC marks card","PUC or degree certificate","Caste certificate if applicable","Photograph and signature"]
+ },
+ steps:{
+  kn:["ಅಧಿಕೃತ ನೇಮಕಾತಿ ಅಧಿಸೂಚನೆ ನೋಡಿ","ಅರ್ಹತೆ ಮತ್ತು ವಯಸ್ಸು ಪರಿಶೀಲಿಸಿ","ಆನ್‌ಲೈನ್ ನೋಂದಣಿ ಮಾಡಿ","ದಾಖಲೆ ಮತ್ತು ಶುಲ್ಕ ಸಲ್ಲಿಸಿ","ಅರ್ಜಿ ಪೂರ್ಣಗೊಳಿಸಿ"],
+  en:["Read the official recruitment notification","Check eligibility and age limits","Register online","Submit documents and fee","Complete the application"]
+ },
+ url:"https://www.kpsc.kar.nic.in/",
+ tip:{
+  kn:"ಕೊನೆಯ ದಿನಾಂಕ ಮತ್ತು ನೇಮಕಾತಿ ಅಧಿಸೂಚನೆಯನ್ನು ಪರಿಶೀಲಿಸಿ.",
+  en:"Always verify the notification and closing date."
+ }
+},
+
+{
+ id:"marriage", icon:"💍", category:"certificates",
+ kn:"ವಿವಾಹ ಪ್ರಮಾಣ ಪತ್ರ",
+ en:"Marriage Certificate",
+ purpose:{
+  kn:"ವಿವಾಹದ ಅಧಿಕೃತ ನೋಂದಣಿ ಮತ್ತು ಪ್ರಮಾಣ ಪತ್ರ ಪಡೆಯಲು.",
+  en:"For official marriage registration and certification."
+ },
+ docs:{
+  kn:["ವಧು ಮತ್ತು ವರರ ಗುರುತಿನ ದಾಖಲೆ","ವಿಳಾಸದ ಪುರಾವೆ","ವಯಸ್ಸಿನ ಪುರಾವೆ","ವಿವಾಹದ ಛಾಯಾಚಿತ್ರಗಳು","ಅಗತ್ಯವಿರುವ ಸಾಕ್ಷಿಗಳ ವಿವರಗಳು"],
+  en:["Identity proof of both spouses","Address proof","Age proof","Marriage photographs","Required witness details"]
+ },
+ steps:{
+  kn:["ಸಂಬಂಧಿಸಿದ ವಿವಾಹ ನೋಂದಣಿ ಕಚೇರಿ ಅಥವಾ ಪೋರ್ಟಲ್ ಸಂಪರ್ಕಿಸಿ","ಅರ್ಜಿ ಭರ್ತಿ ಮಾಡಿ","ದಾಖಲೆಗಳನ್ನು ಸಲ್ಲಿಸಿ","ನಿಗದಿತ ಪ್ರಕ್ರಿಯೆ ಪೂರ್ಣಗೊಳಿಸಿ","ಪ್ರಮಾಣ ಪತ್ರ ಪಡೆಯಿರಿ"],
+  en:["Contact the relevant marriage registrar or portal","Fill in the application","Submit documents","Complete the required procedure","Obtain the certificate"]
+ },
+ url:"https://services.india.gov.in/",
+ tip:{
+  kn:"ವಿವಾಹದ ಪ್ರಕಾರ ಮತ್ತು ಸ್ಥಳದ ಆಧಾರದ ಮೇಲೆ ನೋಂದಣಿ ನಿಯಮಗಳು ಬದಲಾಗಬಹುದು.",
+  en:"Registration rules may vary by marriage type and location."
+ }
+},
+
+{
+ id:"domicile", icon:"🏠", category:"certificates",
+ kn:"ವಾಸಸ್ಥಳ ಪ್ರಮಾಣ ಪತ್ರ",
+ en:"Residence Certificate",
+ purpose:{
+  kn:"ವಾಸಸ್ಥಳಕ್ಕೆ ಸಂಬಂಧಿಸಿದ ಅಧಿಕೃತ ಪುರಾವೆ ಪಡೆಯಲು.",
+  en:"To obtain official proof of residence."
+ },
+ docs:{
+  kn:["ಆಧಾರ್ ಕಾರ್ಡ್","ವಿಳಾಸದ ಪುರಾವೆ","ರೇಷನ್ ಕಾರ್ಡ್ (ಇದ್ದರೆ)","ಅಗತ್ಯವಿರುವ ಇತರ ದಾಖಲೆಗಳು"],
+  en:["Aadhaar card","Address proof","Ration card if available","Other required documents"]
+ },
+ steps:{
+  kn:["Nadakacheri ಅಥವಾ ಸಂಬಂಧಿಸಿದ ಪೋರ್ಟಲ್ ತೆರೆಯಿರಿ","ಸೇವೆಯನ್ನು ಆಯ್ಕೆಮಾಡಿ","ವಿವರಗಳನ್ನು ಭರ್ತಿ ಮಾಡಿ","ದಾಖಲೆಗಳನ್ನು ಸಲ್ಲಿಸಿ","ಸ್ಥಿತಿ ಪರಿಶೀಲಿಸಿ"],
+  en:["Visit Nadakacheri or the relevant portal","Select the service","Fill in the details","Submit documents","Track the status"]
+ },
+ url:"https://nadakacheri.karnataka.gov.in/",
+ tip:{
+  kn:"ಸ್ಥಳೀಯ ಅಧಿಕಾರಿಗಳಿಂದ ಅಗತ್ಯ ದಾಖಲೆಗಳನ್ನು ಖಚಿತಪಡಿಸಿಕೊಳ್ಳಿ.",
+  en:"Confirm document requirements with the local authority."
+ }
+},
+
+{
+ id:"labour", icon:"👷", category:"welfare",
+ kn:"e-Shram ನೋಂದಣಿ",
+ en:"e-Shram Registration",
+ purpose:{
+  kn:"ಅಸಂಘಟಿತ ಕಾರ್ಮಿಕರಿಗೆ ಸಂಬಂಧಿಸಿದ ನೋಂದಣಿ ಸೇವೆ.",
+  en:"Registration services for eligible unorganised workers."
+ },
+ docs:{
+  kn:["ಆಧಾರ್ ಕಾರ್ಡ್","ಆಧಾರ್‌ಗೆ ಲಿಂಕ್ ಆದ ಮೊಬೈಲ್ (ಅನ್ವಯಿಸಿದರೆ)","ಬ್ಯಾಂಕ್ ಖಾತೆ ವಿವರಗಳು","ವೈಯಕ್ತಿಕ ವಿವರಗಳು"],
+  en:["Aadhaar card","Aadhaar-linked mobile, where applicable","Bank account details","Personal details"]
+ },
+ steps:{
+  kn:["e-Shram ಅಧಿಕೃತ ಪೋರ್ಟಲ್ ತೆರೆಯಿರಿ","Self Registration ಆಯ್ಕೆಮಾಡಿ","ವಿವರಗಳನ್ನು ನಮೂದಿಸಿ","ಅಗತ್ಯ ಪರಿಶೀಲನೆ ಪೂರ್ಣಗೊಳಿಸಿ","ನೋಂದಣಿ ಪೂರ್ಣಗೊಳಿಸಿ"],
+  en:["Visit the e-Shram portal","Choose self registration","Enter your details","Complete required verification","Finish registration"]
+ },
+ url:"https://eshram.gov.in/",
+ tip:{
+  kn:"ನೋಂದಣಿಗೆ ಮೊದಲು ಅರ್ಹತಾ ನಿಯಮಗಳನ್ನು ಪರಿಶೀಲಿಸಿ.",
+  en:"Check eligibility before registration."
+ }
+},
+
+{
+ id:"health", icon:"🏥", category:"jobsHealth",
+ kn:"ಆಯುಷ್ಮಾನ್ ಭಾರತ್",
+ en:"Ayushman Bharat",
+ purpose:{
+  kn:"ಅರ್ಹ ಫಲಾನುಭವಿಗಳಿಗೆ ಆರೋಗ್ಯ ಸೇವೆಗಳ ಮಾಹಿತಿ ಮತ್ತು ಸೌಲಭ್ಯ.",
+  en:"Health benefit information and services for eligible beneficiaries."
+ },
+ docs:{
+  kn:["ಅರ್ಹತಾ ವಿವರಗಳು","ಆಧಾರ್ ಅಥವಾ ಗುರುತಿನ ದಾಖಲೆ","ಕುಟುಂಬದ ವಿವರಗಳು","ಅಗತ್ಯವಿರುವ ಇತರ ದಾಖಲೆಗಳು"],
+  en:["Eligibility details","Aadhaar or identity proof","Family details","Other required documents"]
+ },
+ steps:{
+  kn:["ಅಧಿಕೃತ ಫಲಾನುಭವಿ ಪೋರ್ಟಲ್ ತೆರೆಯಿರಿ","ಅರ್ಹತೆ ಪರಿಶೀಲಿಸಿ","ಅಗತ್ಯ ವಿವರಗಳನ್ನು ನಮೂದಿಸಿ","ಪೋರ್ಟಲ್ ಸೂಚನೆಗಳನ್ನು ಅನುಸರಿಸಿ"],
+  en:["Visit the official beneficiary portal","Check eligibility","Enter required details","Follow the portal instructions"]
+ },
+ url:"https://beneficiary.nha.gov.in/",
+ tip:{
+  kn:"ಸೌಲಭ್ಯ ಪಡೆಯುವ ಮೊದಲು ಅರ್ಹತೆ ಮತ್ತು ಆಸ್ಪತ್ರೆಯ ವಿವರಗಳನ್ನು ಖಚಿತಪಡಿಸಿಕೊಳ್ಳಿ.",
+  en:"Verify eligibility and hospital details before using the benefit."
+ }
+},
+
+{
+ id:"sevasindhu", icon:"🏛️", category:"welfare",
+ kn:"ಸೇವಾ ಸಿಂಧು / ಗ್ಯಾರಂಟಿ ಯೋಜನೆಗಳು",
+ en:"Seva Sindhu & Guarantee Schemes",
+ purpose:{
+  kn:"ಕರ್ನಾಟಕ ಸರ್ಕಾರದ ನಾಗರಿಕ ಸೇವೆಗಳು ಮತ್ತು ಕಲ್ಯಾಣ ಯೋಜನೆಗಳಿಗೆ ಅರ್ಜಿ ಸಲ್ಲಿಸಲು.",
+  en:"To apply for Karnataka citizen services and welfare schemes."
+ },
+ docs:{
+  kn:["ಆಧಾರ್ ಕಾರ್ಡ್","ಪಡಿತರ ಚೀಟಿ (ಅನ್ವಯಿಸಿದರೆ)","ಬ್ಯಾಂಕ್ ಖಾತೆ ವಿವರಗಳು","ಆಧಾರ್ ಲಿಂಕ್ ಆದ ಮೊಬೈಲ್ ಸಂಖ್ಯೆ"],
+  en:["Aadhaar card","Ration card, if applicable","Bank account details","Aadhaar-linked mobile number"]
+ },
+ steps:{
+  kn:["Seva Sindhu ಅಧಿಕೃತ ಪೋರ್ಟಲ್ ತೆರೆಯಿರಿ","ಲಭ್ಯವಿರುವ ಯೋಜನೆ ಅಥವಾ ಸೇವೆ ಆಯ್ಕೆಮಾಡಿ","ಆಧಾರ್ ಅಥವಾ OTP ಮೂಲಕ ಪರಿಶೀಲನೆ ಮಾಡಿ","ಅಗತ್ಯ ವಿವರ ಮತ್ತು ದಾಖಲೆ ಸಲ್ಲಿಸಿ","ಸ್ವೀಕೃತಿ ಸಂಖ್ಯೆಯನ್ನು ಸುರಕ್ಷಿತವಾಗಿಡಿ"],
+  en:["Visit the official Seva Sindhu portal","Choose the desired scheme or service","Verify via Aadhaar or OTP","Submit details and required documents","Save your acknowledgement number"]
+ },
+ url:"https://sevasindhu.karnataka.gov.in/",
+ tip:{
+  kn:"ಅಧಿಕೃತ ಸೇವಾ ಸಿಂಧು ಪೋರ್ಟಲ್ ಅಥವಾ ಗ್ರಾಮ ಒನ್ / ಕರ್ನಾಟಕ ಒನ್ ಕೇಂದ್ರಗಳ ಮೂಲಕ ಮಾತ್ರ ಅರ್ಜಿ ಸಲ್ಲಿಸಿ.",
+  en:"Apply only through the official Seva Sindhu portal or Grama One / Karnataka One centres."
+ }
+},
+
+{
+ id:"bhoomi", icon:"🌾", category:"certificates",
+ kn:"ಭೂಮಿ (RTC / ಪಹಣಿ)",
+ en:"Bhoomi Land Records (RTC)",
+ purpose:{
+  kn:"ಕರ್ನಾಟಕದ ಕೃಷಿ ಭೂಮಿಯ ಪಹಣಿ (RTC) ಮತ್ತು ಮ್ಯುಟೇಶನ್ ವಿವರಗಳನ್ನು ಪರಿಶೀಲಿಸಲು.",
+  en:"To view Karnataka land records (RTC / Pahani) and mutation status."
+ },
+ docs:{
+  kn:["ಜಿಲ್ಲೆ, ತಾಲ್ಲೂಕು, ಹೋಬಳಿ ಮತ್ತು ಗ್ರಾಮದ ವಿವರ","ಸರ್ವೆ ನಂಬರ್ (Survey Number)","ಮಾಲೀಕರ ಹೆಸರು ಅಥವಾ ಹಿಸ್ಸಾ ಸಂಖ್ಯೆ"],
+  en:["District, Taluk, Hobli and Village details","Survey number","Owner name or Hissa number"]
+ },
+ steps:{
+  kn:["Bhoomi ಅಧಿಕೃತ ಪೋರ್ಟಲ್ ತೆರೆಯಿರಿ","i-RTC ಅಥವಾ View RTC ಆಯ್ಕೆಮಾಡಿ","ಜಿಲ್ಲೆ, ತಾಲ್ಲೂಕು, ಗ್ರಾಮ ಮತ್ತು ಸರ್ವೆ ನಂಬರ್ ನಮೂದಿಸಿ","ವಿವರಗಳನ್ನು ವೀಕ್ಷಿಸಿ ಅಥವಾ ಅಧಿಕೃತ ಪ್ರತಿಗೆ ಅರ್ಜಿ ಸಲ್ಲಿಸಿ"],
+  en:["Visit the official Bhoomi portal","Select i-RTC or View RTC","Enter District, Taluk, Village and Survey number","View details or apply for a signed copy"]
+ },
+ url:"https://landrecords.karnataka.gov.in/",
+ tip:{
+  kn:"ಸರ್ವೆ ನಂಬರ್ ಮತ್ತು ಹಿಸ್ಸಾ ವಿವರಗಳನ್ನು ಸರಿಯಾಗಿ ನಮೂದಿಸಿದರೆ ಮಾಹಿತಿ ವೇಗವಾಗಿ ಸಿಗುತ್ತದೆ.",
+  en:"Ensure accurate survey and hissa numbers for quick lookup."
+ }
+},
+
+{
+ id:"digilocker", icon:"📱", category:"identity",
+ kn:"ಡಿಜಿಲಾಕರ್ (DigiLocker)",
+ en:"DigiLocker",
+ purpose:{
+  kn:"ಆಧಾರ್, ಡ್ರೈವಿಂಗ್ ಲೈಸೆನ್ಸ್, ಅಂಕಪಟ್ಟಿ ಮುಂತಾದ ಅಧಿಕೃತ ದಾಖಲೆಗಳನ್ನು ಡಿಜಿಟಲ್ ರೂಪದಲ್ಲಿ ಉಳಿಸಲು.",
+  en:"To store and access official digital documents like Aadhaar, Driving Licence and marks cards."
+ },
+ docs:{
+  kn:["ಆಧಾರ್ ಸಂಖ್ಯೆ ಅಥವಾ ಮೊಬೈಲ್ ಸಂಖ್ಯೆ","ಆಧಾರ್ ಲಿಂಕ್ ಆದ ಮೊಬೈಲ್ OTP","ದಾಖಲೆ ಸಂಖ್ಯೆ (ಉದಾ: DL / PAN / Roll Number)"],
+  en:["Aadhaar number or mobile number","OTP on Aadhaar-linked mobile","Document number (e.g. DL / PAN / Roll Number)"]
+ },
+ steps:{
+  kn:["DigiLocker ವೆಬ್‌ಸೈಟ್ ಅಥವಾ ಆ್ಯಪ್ ತೆರೆಯಿರಿ","Sign Up ಮಾಡಿ ಆಧಾರ್ ಅಥವಾ ಮೊಬೈಲ್‌ನಿಂದ ಲಾಗಿನ್ ಆಗಿ","Search Documents ವಿಭಾಗಕ್ಕೆ ಹೋಗಿ","ಅಗತ್ಯ ದಾಖಲೆ ಪಡೆಯಲು ವಿವರ ನಮೂದಿಸಿ","Issued Documents ನಲ್ಲಿ ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ"],
+  en:["Open DigiLocker website or app","Sign up and log in using Aadhaar or mobile","Go to Search Documents","Enter details to fetch the required document","View or download from Issued Documents"]
+ },
+ url:"https://www.digilocker.gov.in/",
+ tip:{
+  kn:"ಡಿಜಿಲಾಕರ್‌ನಲ್ಲಿರುವ ಅಧಿಕೃತ ಡಿಜಿಟಲ್ ದಾಖಲೆಗಳು ಮೂಲ ದಾಖಲೆಗಳಿಗೆ ಸಮಾನವಾಗಿ ಮಾನ್ಯವಾಗಿರುತ್ತವೆ.",
+  en:"Authentic digital documents issued in DigiLocker are legally valid under IT Act rules."
+ }
+},
+
+{
+ id:"death", icon:"📄", category:"certificates",
+ kn:"ಮರಣ ಪ್ರಮಾಣ ಪತ್ರ",
+ en:"Death Certificate",
+ purpose:{
+  kn:"ಮರಣದ ಅಧಿಕೃತ ನೋಂದಣಿ ಮತ್ತು ಕಾನೂನುಬದ್ಧ ಪ್ರಮಾಣ ಪತ್ರ ಪಡೆಯಲು.",
+  en:"For official death registration and obtaining a legal death certificate."
+ },
+ docs:{
+  kn:["ಆಸ್ಪತ್ರೆಯ ಮರಣ ದಾಖಲೆ / ವೈದ್ಯಕೀಯ ವರದಿ (ಇದ್ದರೆ)","ಮೃತರ ಗುರುತಿನ ದಾಖಲೆ (ಆಧಾರ್ / ವೋಟರ್ ID)","ಅರ್ಜಿದಾರರ ಗುರುತಿನ ದಾಖಲೆ","ವಿಳಾಸದ ವಿವರಗಳು"],
+  en:["Hospital death record / medical report, if available","Deceased person's ID proof","Applicant's identity proof","Address details"]
+ },
+ steps:{
+  kn:["ಸಂಬಂಧಿಸಿದ ಸ್ಥಳೀಯ ನೋಂದಣಿ ಕಚೇರಿ ಅಥವಾ CRS ಪೋರ್ಟಲ್ ಸಂಪರ್ಕಿಸಿ","ಮರಣದ ದಿನಾಂಕ, ಸ್ಥಳ ಮತ್ತು ವಿವರಗಳನ್ನು ನೀಡಿ","ಅಗತ್ಯ ದಾಖಲೆಗಳನ್ನು ಸಲ್ಲಿಸಿ","ಪರಿಶೀಲನೆ ಪೂರ್ಣಗೊಳಿಸಿ","ಪ್ರಮಾಣ ಪತ್ರವನ್ನು ಪಡೆಯಿರಿ"],
+  en:["Contact the local registration office or CRS portal","Provide date, place and details of death","Submit required supporting documents","Complete verification","Obtain the certificate"]
+ },
+ url:"https://crsorgi.gov.in/",
+ tip:{
+  kn:"ನೋಂದಣಿ ವಿಳಂಬವಾದರೆ ಸ್ಥಳೀಯ ಪ್ರಾಧಿಕಾರದ ನಿಯಮಗಳ ಪ್ರಕಾರ ಹೆಚ್ಚುವರಿ ದಾಖಲೆ ಬೇಕಾಗಬಹುದು.",
+  en:"Delayed registrations may require additional documentation as per local rules."
+ }
+},
+
+{
+ id:"kaveri", icon:"🏠", category:"certificates",
+ kn:"ಕಾವೇರಿ 2.0 (EC & ಆಸ್ತಿ ನೋಂದಣಿ)",
+ en:"Kaveri 2.0 (EC & Property)",
+ purpose:{
+  kn:"ಕರ್ನಾಟಕದಲ್ಲಿ ಆಸ್ತಿ ಋಣಭಾರ ಪ್ರಮಾಣ ಪತ್ರ (EC), ಮಾರ್ಗದರ್ಶಿ ಮೌಲ್ಯ ಮತ್ತು ನೋಂದಣಿ ಸೇವೆಗಳಿಗೆ.",
+  en:"For Karnataka Encumbrance Certificate (EC), guidance value and property registration services."
+ },
+ docs:{
+  kn:["ಆಸ್ತಿಯ ಸರ್ವೆ / ಸೈಟ್ / ಖಾತಾ ವಿವರಗಳು","ಸಬ್-ರಿಜಿಸ್ಟ್ರಾರ್ ಕಚೇರಿಯ ವಿವರ","ಅರ್ಜಿದಾರರ ಮೊಬೈಲ್ ಸಂಖ್ಯೆ ಮತ್ತು ಗುರುತಿನ ದಾಖಲೆ"],
+  en:["Property survey / site / Khata details","Sub-Registrar office details","Applicant mobile number and ID proof"]
+ },
+ steps:{
+  kn:["Kaveri 2.0 ಅಧಿಕೃತ ಪೋರ್ಟಲ್ ತೆರೆಯಿರಿ","ನೋಂದಣಿ ಮಾಡಿ Login ಆಗಿ","Encumbrance Certificate (EC) ಅಥವಾ ಅಗತ್ಯ ಸೇವೆ ಆಯ್ಕೆಮಾಡಿ","ಆಸ್ತಿಯ ವಿವರ ನಮೂದಿಸಿ ಶುಲ್ಕ ಪಾವತಿಸಿ","EC ಪ್ರತಿಯನ್ನು ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ"],
+  en:["Visit the official Kaveri 2.0 portal","Register and log in","Select Encumbrance Certificate (EC) or required service","Enter property details and pay fee","Download the EC copy"]
+ },
+ url:"https://kaveri.karnataka.gov.in/",
+ tip:{
+  kn:"EC ಹುಡುಕುವಾಗ ಆಸ್ತಿಯ ಸರಿಯಾದ ಗ್ರಾಮ, ಸರ್ವೆ ನಂಬರ್ ಮತ್ತು ಅವಧಿಯನ್ನು ಆಯ್ಕೆಮಾಡಿ.",
+  en:"Select the exact village, survey number and date range when searching for an EC."
+ }
+},
+
+{
+ id:"pmkisan", icon:"🌱", category:"welfare",
+ kn:"ಪಿಎಂ-ಕಿಸಾನ್ (PM-KISAN)",
+ en:"PM-KISAN Samman Nidhi",
+ purpose:{
+  kn:"ಅರ್ಹ ರೈತ ಕುಟುಂಬಗಳಿಗೆ ಸರ್ಕಾರದಿಂದ ವಾರ್ಷಿಕ ಆರ್ಥಿಕ ನೆರವು ಪಡೆಯಲು.",
+  en:"To access financial income support for eligible landholding farmer families."
+ },
+ docs:{
+  kn:["ಆಧಾರ್ ಕಾರ್ಡ್","ಜಮೀನಿನ ಪಹಣಿ / RTC ವಿವರಗಳು","ಆಧಾರ್ ಲಿಂಕ್ ಆದ ಬ್ಯಾಂಕ್ ಖಾತೆ","ಮೊಬೈಲ್ ಸಂಖ್ಯೆ (e-KYC ಗಾಗಿ)"],
+  en:["Aadhaar card","Land ownership (RTC / Pahani) details","Aadhaar-seeded bank account","Mobile number for e-KYC"]
+ },
+ steps:{
+  kn:["PM-KISAN ಅಧಿಕೃತ ಪೋರ್ಟಲ್ ತೆರೆಯಿರಿ","New Farmer Registration ಅಥವಾ e-KYC ಆಯ್ಕೆಮಾಡಿ","ಆಧಾರ್ ಮತ್ತು ಜಮೀನಿನ ವಿವರ ನಮೂದಿಸಿ","ಪರಿಶೀಲನೆ ಪೂರ್ಣಗೊಳಿಸಿ","Beneficiary Status ನಲ್ಲಿ ಸ್ಥಿತಿ ಪರಿಶೀಲಿಸಿ"],
+  en:["Visit the official PM-KISAN portal","Choose New Farmer Registration or e-KYC","Enter Aadhaar and land details","Complete verification","Check payment status under Beneficiary Status"]
+ },
+ url:"https://pmkisan.gov.in/",
+ tip:{
+  kn:"ಕಂತುಗಳ ಹಣ ಪಡೆಯಲು e-KYC ಮತ್ತು ಬ್ಯಾಂಕ್ ಖಾತೆಗೆ ಆಧಾರ್ ಸೀಡಿಂಗ್ ಕಡ್ಡಾಯವಾಗಿದೆ.",
+  en:"e-KYC and Aadhaar bank seeding are mandatory to receive instalments."
+ }
+},
+
+{
+ id:"pension", icon:"👵", category:"welfare",
+ kn:"ಸಾಮಾಜಿಕ ಭದ್ರತಾ ಪಿಂಚಣಿ",
+ en:"Social Security Pensions",
+ purpose:{
+  kn:"ವೃದ್ಧಾಪ್ಯ (ಸಂಧ್ಯಾ ಸುರಕ್ಷಾ), ವಿಧವಾ ಮತ್ತು ಅಂಗವಿಕಲ ಪಿಂಚಣಿ ಸೇವೆಗಳಿಗೆ ಅರ್ಜಿ ಸಲ್ಲಿಸಲು.",
+  en:"To apply for old age (Sandhya Suraksha), widow and disability pension schemes."
+ },
+ docs:{
+  kn:["ಆಧಾರ್ ಕಾರ್ಡ್","ವಯಸ್ಸು / ಆದಾಯ ಪ್ರಮಾಣ ಪತ್ರ","ಬ್ಯಾಂಕ್ ಅಥವಾ ಅಂಚೆ ಕಚೇರಿ ಖಾತೆ ವಿವರ","ಅನ್ವಯಿಸಿದರೆ ವಿಧವಾ / ಅಂಗವಿಕಲ ಪ್ರಮಾಣ ಪತ್ರ","ಭಾವಚಿತ್ರ"],
+  en:["Aadhaar card","Age and income proof","Bank or post office account details","Widow / disability certificate if applicable","Photograph"]
+ },
+ steps:{
+  kn:["Nadakacheri ಅಥವಾ Seva Sindhu ಪೋರ್ಟಲ್ ತೆರೆಯಿರಿ","ಅರ್ಹ ಪಿಂಚಣಿ ಯೋಜನೆಯನ್ನು ಆಯ್ಕೆಮಾಡಿ","ವೈಯಕ್ತಿಕ ಮತ್ತು ಬ್ಯಾಂಕ್ ವಿವರ ಭರ್ತಿ ಮಾಡಿ","ಅಗತ್ಯ ದಾಖಲೆ ಅಪ್‌ಲೋಡ್ ಮಾಡಿ","ಅರ್ಜಿಯ ಸ್ಥಿತಿ ಪರಿಶೀಲಿಸಿ"],
+  en:["Visit Nadakacheri or Seva Sindhu portal","Select the eligible pension scheme","Fill in personal and bank details","Upload required documents","Track your application status"]
+ },
+ url:"https://nadakacheri.karnataka.gov.in/",
+ tip:{
+  kn:"ಪಿಂಚಣಿ ಮಂಜೂರಾತಿಗೆ ಬ್ಯಾಂಕ್ ಖಾತೆ ಮತ್ತು ಆಧಾರ್ ವಿವರಗಳು ಸರಿಯಾಗಿರುವುದನ್ನು ಖಚಿತಪಡಿಸಿಕೊಳ್ಳಿ.",
+  en:"Ensure your bank account and Aadhaar details match for smooth pension approval."
+ }
+},
+
+{
+ id:"epfo", icon:"🏦", category:"jobsHealth",
+ kn:"ಇಪಿಎಫ್‌ಒ / ಪಿಎಫ್ ಸೇವೆಗಳು (EPFO)",
+ en:"EPFO / PF Services",
+ purpose:{
+  kn:"ನೌಕರರ ಭವಿಷ್ಯ ನಿಧಿ (PF) ಪಾಸ್‌ಬುಕ್, UAN ಸಕ್ರಿಯಗೊಳಿಸುವಿಕೆ ಮತ್ತು ಕ್ಲೈಮ್ ಸೇವೆಗಳಿಗೆ.",
+  en:"For Employee Provident Fund (PF) passbook, UAN activation and claim services."
+ },
+ docs:{
+  kn:["UAN (Universal Account Number)","ಆಧಾರ್ ಮತ್ತು PAN ವಿವರಗಳು","ಬ್ಯಾಂಕ್ ಖಾತೆ ಮತ್ತು IFSC ವಿವರ","ನೋಂದಾಯಿತ ಮೊಬೈಲ್ ಸಂಖ್ಯೆ"],
+  en:["UAN (Universal Account Number)","Aadhaar and PAN details","Bank account and IFSC details","Registered mobile number"]
+ },
+ steps:{
+  kn:["EPFO ಅಧಿಕೃತ ವೆಬ್‌ಸೈಟ್ ತೆರೆಯಿರಿ","Member UAN / Online Services ಆಯ್ಕೆಮಾಡಿ","UAN ಮತ್ತು ಪಾಸ್‌ವರ್ಡ್ ಮೂಲಕ Login ಆಗಿ","KYC ಪರಿಶೀಲಿಸಿ ಅಥವಾ Passbook / Claim ಸೇವೆ ಬಳಸಿ","ಅರ್ಜಿಯ ಸ್ಥಿತಿ ಪರಿಶೀಲಿಸಿ"],
+  en:["Visit the official EPFO portal","Select Member UAN / Online Services","Log in using UAN and password","Verify KYC or use Passbook / Claim services","Track your request status"]
+ },
+ url:"https://www.epfindia.gov.in/",
+ tip:{
+  kn:"ಆನ್‌ಲೈನ್ PF ಕ್ಲೈಮ್‌ಗೆ UAN ನಲ್ಲಿ ಆಧಾರ್, PAN ಮತ್ತು ಬ್ಯಾಂಕ್ KYC ಅನುಮೋದನೆಯಾಗಿರಬೇಕು.",
+  en:"Aadhaar, PAN and bank KYC must be approved in your UAN for online claims."
+ }
+},
+
+{
+ id:"ncs", icon:"🧭", category:"jobsHealth",
+ kn:"ರಾಷ್ಟ್ರೀಯ ವೃತ್ತಿ ಸೇವೆ (NCS)",
+ en:"National Career Service (NCS)",
+ purpose:{
+  kn:"ಸರ್ಕಾರಿ ಮತ್ತು ಖಾಸಗಿ ಉದ್ಯೋಗ ಹುಡುಕಾಟ, ವೃತ್ತಿ ಮಾರ್ಗದರ್ಶನ ಮತ್ತು ಕೌಶಲ್ಯ ತರಬೇತಿಗೆ.",
+  en:"For job search, career counselling, skill training and employment registration."
+ },
+ docs:{
+  kn:["ಆಧಾರ್ ಅಥವಾ ಗುರುತಿನ ದಾಖಲೆ","ಶೈಕ್ಷಣಿಕ ಅಂಕಪಟ್ಟಿ ವಿವರಗಳು","ಮೊಬೈಲ್ ಸಂಖ್ಯೆ ಮತ್ತು ಇಮೇಲ್ ID","ರೆಸ್ಯೂಮ್ (Resume / CV) ವಿವರ"],
+  en:["Aadhaar or identity proof","Educational qualification details","Mobile number and email ID","Resume / CV details"]
+ },
+ steps:{
+  kn:["NCS ಅಧಿಕೃತ ಪೋರ್ಟಲ್ ತೆರೆಯಿರಿ","Jobseeker ಆಗಿ ನೋಂದಣಿ ಮಾಡಿ","ಶಿಕ್ಷಣ ಮತ್ತು ಕೌಶಲ್ಯ ವಿವರಗಳನ್ನು ಭರ್ತಿ ಮಾಡಿ","ಲಭ್ಯವಿರುವ ಉದ್ಯೋಗಗಳಿಗೆ ಹುಡುಕಿ ಅರ್ಜಿ ಸಲ್ಲಿಸಿ"],
+  en:["Visit the official NCS portal","Register as a Jobseeker","Fill in education and skill details","Search and apply for available jobs"]
+ },
+ url:"https://www.ncs.gov.in/",
+ tip:{
+  kn:"ನಿಮ್ಮ ಪ್ರೊಫೈಲ್ ಅನ್ನು ನಿಯಮಿತವಾಗಿ ನವೀಕರಿಸಿದರೆ ಸೂಕ್ತ ಉದ್ಯೋಗ ಅವಕಾಶಗಳು ಸಿಗುತ್ತವೆ.",
+  en:"Keep your profile updated regularly to match relevant job openings."
+ }
+},
+
+{
+ id:"abha", icon:"🩺", category:"jobsHealth",
+ kn:"ಆಭಾ ಆರೋಗ್ಯ ಕಾರ್ಡ್ (ABHA ID)",
+ en:"ABHA Health ID",
+ purpose:{
+  kn:"ಡಿಜಿಟಲ್ ಆರೋಗ್ಯ ದಾಖಲೆಗಳನ್ನು ಸುರಕ್ಷಿತವಾಗಿ ಸಂಗ್ರಹಿಸಲು ಮತ್ತು ಆಸ್ಪತ್ರೆಗಳಲ್ಲಿ ಹಂಚಿಕೊಳ್ಳಲು.",
+  en:"To create a digital Health ID for storing and sharing medical records securely."
+ },
+ docs:{
+  kn:["ಆಧಾರ್ ಕಾರ್ಡ್ ಅಥವಾ ಡ್ರೈವಿಂಗ್ ಲೈಸೆನ್ಸ್","ಆಧಾರ್ ಲಿಂಕ್ ಆದ ಮೊಬೈಲ್ ಸಂಖ್ಯೆ (OTP ಗಾಗಿ)"],
+  en:["Aadhaar card or Driving Licence","Aadhaar-linked mobile number for OTP"]
+ },
+ steps:{
+  kn:["ABHA ಅಧಿಕೃತ ಪೋರ್ಟಲ್ ತೆರೆಯಿರಿ","Create ABHA Number ಆಯ್ಕೆಮಾಡಿ","ಆಧಾರ್ ಅಥವಾ DL ಮೂಲಕ OTP ಪರಿಶೀಲಿಸಿ","ನಿಮ್ಮ ABHA ವಿಳಾಸ ರಚಿಸಿ ಕಾರ್ಡ್ ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ"],
+  en:["Visit the official ABHA portal","Choose Create ABHA Number","Verify OTP using Aadhaar or Driving Licence","Create your ABHA address and download the card"]
+ },
+ url:"https://abha.abdm.gov.in/",
+ tip:{
+  kn:"ಆಸ್ಪತ್ರೆಗಳು ಮತ್ತು ಲ್ಯಾಬ್‌ಗಳ ವರದಿಗಳನ್ನು ಒಂದೇ ಡಿಜಿಟಲ್ ಖಾತೆಯಲ್ಲಿ ಜೋಡಿಸಲು ABHA ನೆರವಾಗುತ್ತದೆ.",
+  en:"ABHA helps link prescriptions and lab reports across participating hospitals."
+ }
+}
+
+];
+
+const helplines = [
+ { number:"112", kn:"ತುರ್ತು ಸಹಾಯವಾಣಿ (ಪೊಲೀಸ್ / ಆಂಬ್ಯುಲೆನ್ಸ್)", en:"National Emergency Helpline" },
+ { number:"1947", kn:"ಆಧಾರ್ ಸಹಾಯವಾಣಿ (UIDAI)", en:"Aadhaar Helpline (UIDAI)" },
+ { number:"1902", kn:"ಕರ್ನಾಟಕ ಜನಸ್ಪಂದನ ಸಹಾಯವಾಣಿ", en:"Karnataka Citizen Helpline" },
+ { number:"1800-258-1800", kn:"ಪಾಸ್‌ಪೋರ್ಟ್ ಸೇವಾ ಸಹಾಯವಾಣಿ", en:"Passport Seva Helpline" },
+ { number:"1930", kn:"ಸೈಬರ್ ಅಪರಾಧ ಸಹಾಯವಾಣಿ", en:"Cyber Crime Helpline" }
+];
+
+const labels = {
+  kn: {
+   mainTitle:"ಎಲ್ಲಾ ಸರ್ಕಾರಿ ಸೇವೆಗಳು, ಒಂದೇ ಸುಲಭ ತಾಣ.",
+   mainSubtitle:"ಸರ್ಕಾರಿ ದಾಖಲೆಗಳು, ವಿದ್ಯಾರ್ಥಿವೇತನ ಮತ್ತು ಉದ್ಯೋಗಗಳ ಮಾಹಿತಿ",
+   headerTagline:"ನಿಮ್ಮ ಎಲ್ಲಾ ಸರ್ಕಾರಿ ಸೇವೆಗಳ ಮಾಹಿತಿ ಒಂದೇ ಸ್ಥಳದಲ್ಲಿ",
+   langButton:"🌐 English",
+   themeDark:"🌙 ಡಾರ್ಕ್ ಮೋಡ್",
+   themeLight:"☀️ ಲೈಟ್ ಮೋಡ್",
+   navHome:"🏠 ಮುಖಪುಟ",
+   navServices:"📄 ಸೇವೆಗಳು",
+   navHelplines:"📞 ಸಹಾಯವಾಣಿ",
+   navComments:"💬 ಅಭಿಪ್ರಾಯ",
+   welcomeTitle:"JANASEVA 360 ಗೆ ಸ್ವಾಗತ!",
+   welcomeText:"ಸರ್ಕಾರಿ ಸೇವೆಗಳು, ಅಗತ್ಯ ದಾಖಲೆಗಳು ಮತ್ತು ಅರ್ಜಿ ವಿಧಾನಗಳನ್ನು ಸುಲಭವಾಗಿ ತಿಳಿಯಿರಿ.",
+   heroTagline:"💙 ಸರಳ • ಸಹಾಯಕ • ಬಳಸಲು ಸುಲಭ",
+   statServices:"📋 {count} ಸರ್ಕಾರಿ ಸೇವೆಗಳು",
+   statOfficial:"🔒 ಅಧಿಕೃತ ಪೋರ್ಟಲ್ ಲಿಂಕ್‌ಗಳು",
+   statBilingual:"🌐 ಕನ್ನಡ & English",
+   servicesTitle:"📋 ಸರ್ಕಾರಿ ಸೇವೆಗಳನ್ನು ಅನ್ವೇಷಿಸಿ",
+   servicesSubtitle:"ವಿವರಗಳನ್ನು ನೋಡಲು ಒಂದು ಸೇವೆಯನ್ನು ಆಯ್ಕೆಮಾಡಿ.",
+   helplineTitle:"📞 ಪ್ರಮುಖ ಸಹಾಯವಾಣಿ ಸಂಖ್ಯೆಗಳು",
+   helplineSubtitle:"ತುರ್ತು ಹಾಗೂ ನಾಗರಿಕ ಸೇವಾ ಟೋಲ್-ಫ್ರೀ ಸಂಖ್ಯೆಗಳು",
+   commentTitle:"💬 ನಿಮ್ಮ ಅಭಿಪ್ರಾಯ ಹಂಚಿಕೊಳ್ಳಿ",
+   commentSubtitle:"ನಿಮ್ಮ ಸಲಹೆಗಳು JANASEVA 360 ಸುಧಾರಿಸಲು ಸಹಾಯ ಮಾಡುತ್ತವೆ. ನಿಮ್ಮ ಅನುಭವವನ್ನು ನಮ್ಮೊಂದಿಗೆ ಹಂಚಿಕೊಳ್ಳಿ!",
+   commentButton:"✉️ ಅಭಿಪ್ರಾಯ ಸಲ್ಲಿಸಿ",
+   clearCommentsButton:"🗑️ ಎಲ್ಲಾ ಅಳಿಸಿ",
+   recentTitle:"🌟 ಇತ್ತೀಚಿನ ಅಭಿಪ್ರಾಯಗಳು",
+   commentNote:"ನಿಮ್ಮ ಅಭಿಪ್ರಾಯ ಈ ಬ್ರೌಸರ್‌ನಲ್ಲಿ ಮಾತ್ರ ಉಳಿಯುತ್ತದೆ. ಸಾರ್ವಜನಿಕವಾಗಿ ಹಂಚಿಕೊಳ್ಳುವುದಿಲ್ಲ.",
+   disclaimerTitle:"⚠️ ಪ್ರಮುಖ ಸೂಚನೆ",
+   disclaimerText:"JANASEVA 360 ಸ್ವತಂತ್ರ ಮಾಹಿತಿ ಮಾರ್ಗದರ್ಶಿಯಾಗಿದೆ. ಇದು ಅಧಿಕೃತ ಸರ್ಕಾರಿ ವೆಬ್‌ಸೈಟ್ ಅಥವಾ ಸರ್ಕಾರಿ ಇಲಾಖೆಯಲ್ಲ. ಇಲ್ಲಿ ನೀಡಿರುವ ಮಾಹಿತಿ ಸಾಮಾನ್ಯ ಮಾರ್ಗದರ್ಶನಕ್ಕಾಗಿ ಮಾತ್ರ. ಸರ್ಕಾರಿ ನಿಯಮಗಳು, ಅರ್ಹತೆ, ದಾಖಲೆಗಳು, ಶುಲ್ಕ ಮತ್ತು ಕೊನೆಯ ದಿನಾಂಕಗಳು ಬದಲಾಗಬಹುದು. ಅರ್ಜಿ ಸಲ್ಲಿಸುವ ಮೊದಲು ಅಧಿಕೃತ ಸರ್ಕಾರಿ ಪೋರ್ಟಲ್‌ನಲ್ಲಿ ಪರಿಶೀಲಿಸಿ.",
+   creatorTitle:"🌱 ನಮ್ಮ ನಿರ್ಮಾತೃಗಳು",
+   creatorSubtitle:"ಎಲ್ಲರಿಗೂ ಸಹಾಯ ಮಾಡುವ ಉದ್ದೇಶದಿಂದ ಜ್ಞಾನ ಮತ್ತು ಆಸಕ್ತಿಯಿಂದ ನಿರ್ಮಿಸಲಾಗಿದೆ.",
+   creatorMessage:"🌳 ಒಟ್ಟಿಗೆ ಬೆಳೆಯೋಣ • ಎಲ್ಲರಿಗೂ ಸಹಾಯ ಮಾಡೋಣ • ಮಾಹಿತಿಯನ್ನು ಸುಲಭಗೊಳಿಸೋಣ",
+   creatorThanks:"💚 JANASEVA 360 ಗೆ ಭೇಟಿ ನೀಡಿದ್ದಕ್ಕಾಗಿ ಧನ್ಯವಾದಗಳು!",
+   footerText:"ಎಲ್ಲಾ ಸರ್ಕಾರಿ ಸೇವೆಗಳು, ಒಂದೇ ಸುಲಭ ತಾಣ.",
+   footerGuide:"ಸ್ವತಂತ್ರ ಸಾರ್ವಜನಿಕ ಮಾಹಿತಿ ಮಾರ್ಗದರ್ಶಿ",
+   search:"🔍 ಸೇವೆಗಳನ್ನು ಹುಡುಕಿ...",
+   name:"ನಿಮ್ಮ ಹೆಸರು ನಮೂದಿಸಿ",
+   feedback:"ನಿಮ್ಮ ಅಭಿಪ್ರಾಯ ಅಥವಾ ಸಲಹೆ ಬರೆಯಿರಿ...",
+   details:"ವಿವರಗಳನ್ನು ನೋಡಿ",
+   purpose:"📌 ಸೇವೆಯ ಉದ್ದೇಶ",
+   docs:"📄 ಅಗತ್ಯ ದಾಖಲೆಗಳು (ಚೆಕ್‌ಲಿಸ್ಟ್)",
+   docsProgress:"{done} / {total} ಸಿದ್ಧವಾಗಿದೆ",
+   steps:"📝 ಅರ್ಜಿ ಸಲ್ಲಿಸುವ ವಿಧಾನ",
+   tip:"💡 ಮುಖ್ಯ ಸಲಹೆ",
+   official:"ಅಧಿಕೃತ ವೆಬ್‌ಸೈಟ್‌ನಲ್ಲಿ ಅರ್ಜಿ ಸಲ್ಲಿಸಿ ↗",
+   printBtn:"🖨️ ಪ್ರಿಂಟ್ / PDF ಉಳಿಸಿ",
+   openTabBtn:"↗ ಹೊಸ ಟ್ಯಾಬ್‌ನಲ್ಲಿ ತೆರೆಯಿರಿ",
+   backBtn:"← ಹಿಂದಕ್ಕೆ",
+   popupBlocked:"ದಯವಿಟ್ಟು Pop-up ಅನುಮತಿ ನೀಡಿ.",
+   noResults:"ಯಾವುದೇ ಸೇವೆ ಕಂಡುಬಂದಿಲ್ಲ.",
+   resetFilters:"ಎಲ್ಲಾ ಸೇವೆಗಳನ್ನು ತೋರಿಸಿ",
+   success:"ನಿಮ್ಮ ಅಭಿಪ್ರಾಯವನ್ನು ಈ ಬ್ರೌಸರ್‌ನಲ್ಲಿ ಉಳಿಸಲಾಗಿದೆ!",
+   missing:"ದಯವಿಟ್ಟು ನಿಮ್ಮ ಹೆಸರು ಮತ್ತು ಅಭಿಪ್ರಾಯ ನಮೂದಿಸಿ.",
+   empty:"ಇನ್ನೂ ಯಾವುದೇ ಅಭಿಪ್ರಾಯಗಳಿಲ್ಲ.",
+   confirmClear:"ಸ್ಥಳೀಯವಾಗಿ ಉಳಿಸಿದ ಎಲ್ಲಾ ಅಭಿಪ್ರಾಯಗಳನ್ನು ಅಳಿಸಬೇಕೇ?",
+   invalidUrl:"ಅಮಾನ್ಯ ಅಧಿಕೃತ ವೆಬ್‌ಸೈಟ್ ವಿಳಾಸ.",
+   categories:{
+    all:"ಎಲ್ಲಾ",
+    identity:"🪪 ಗುರುತು & ಕಾರ್ಡ್",
+    certificates:"📜 ಪ್ರಮಾಣ ಪತ್ರಗಳು",
+    welfare:"🎓 ವಿದ್ಯಾರ್ಥಿ & ಕಲ್ಯಾಣ",
+    jobsHealth:"💼 ಉದ್ಯೋಗ & ಆರೋಗ್ಯ"
+   }
+  },
+  en: {
+   mainTitle:"All Government Services, One Easy Destination.",
+   mainSubtitle:"Your Digital Guide to Government Documents, Scholarships & Jobs",
+   headerTagline:"All your government service information in one place",
+   langButton:"🌐 ಕನ್ನಡ",
+   themeDark:"🌙 Dark Mode",
+   themeLight:"☀️ Light Mode",
+   navHome:"🏠 Home",
+   navServices:"📄 Services",
+   navHelplines:"📞 Helplines",
+   navComments:"💬 Feedback",
+   welcomeTitle:"Welcome to JANASEVA 360!",
+   welcomeText:"Find government services, required documents, application procedures and official websites easily.",
+   heroTagline:"💙 Simple • Helpful • Easy to Use",
+   statServices:"📋 {count} Government Services",
+   statOfficial:"🔒 Verified Official Links",
+   statBilingual:"🌐 Kannada & English",
+   servicesTitle:"📋 Explore Government Services",
+   servicesSubtitle:"Select a service to view its documents and application guide.",
+   helplineTitle:"📞 Important Helplines",
+   helplineSubtitle:"Quick toll-free & citizen support numbers",
+   commentTitle:"💬 Share Your Feedback",
+   commentSubtitle:"Your suggestions help us improve JANASEVA 360. Share your experience with us!",
+   commentButton:"✉️ Submit Feedback",
+   clearCommentsButton:"🗑️ Clear All",
+   recentTitle:"🌟 Recent Feedback",
+   commentNote:"Feedback is stored locally in this browser. It is not publicly shared.",
+   disclaimerTitle:"⚠️ Important Disclaimer",
+   disclaimerText:"JANASEVA 360 is an independent information guide and is not an official government website or government department. Information is provided for general guidance only. Government rules, eligibility, documents, fees and deadlines may change. Always verify the latest details on the relevant official government portal before applying.",
+   creatorTitle:"🌱 Meet the Creators",
+   creatorSubtitle:"Created with passion, knowledge and a vision to help everyone.",
+   creatorMessage:"🌳 Growing Together • Helping Everyone • Making Information Easy",
+   creatorThanks:"💚 Thank you for visiting JANASEVA 360!",
+   footerText:"All Government Services, One Easy Destination.",
+   footerGuide:"Independent Public Information Guide",
+   search:"🔍 Search services...",
+   name:"Enter your name",
+   feedback:"Write your feedback or suggestion...",
+   details:"View Details",
+   purpose:"📌 Purpose of this service",
+   docs:"📄 Required Documents (Checklist)",
+   docsProgress:"{done} / {total} ready",
+   steps:"📝 Application Procedure",
+   tip:"💡 Important Tip",
+   official:"Apply Now – Official Website ↗",
+   printBtn:"🖨️ Print / Save PDF",
+   openTabBtn:"↗ Open in New Tab",
+   backBtn:"← Back",
+   popupBlocked:"Please allow pop-ups to open a new tab.",
+   noResults:"No services found.",
+   resetFilters:"Show All Services",
+   success:"Your feedback has been saved in this browser!",
+   missing:"Please enter your name and feedback.",
+   empty:"No feedback yet.",
+   confirmClear:"Delete all feedback saved in this browser?",
+   invalidUrl:"Invalid official website URL.",
+   categories:{
+    all:"All",
+    identity:"🪪 Identity & Cards",
+    certificates:"📜 Certificates",
+    welfare:"🎓 Welfare & Schemes",
+    jobsHealth:"💼 Jobs & Health"
+   }
+  }
+ };
+
+function getText(item) {
+ return typeof item === "string" ? item : item[language];
+}
+
+function escapeHtml(value) {
+ return String(value).replace(/[&<>"']/g, ch => ({
+  "&": "&amp;",
+  "<": "&lt;",
+  ">": "&gt;",
+  '"': "&quot;",
+  "'": "&#39;"
+ }[ch]));
+}
+
+function applyTheme() {
+ document.body.classList.toggle("dark", isDark);
+ const L = labels[language];
+ document.getElementById("themeButton").textContent = isDark ? L.themeLight : L.themeDark;
+}
+
+function toggleTheme() {
+ isDark = !isDark;
+ try {
+  localStorage.setItem("janaseva360Theme", isDark ? "dark" : "light");
+ } catch {}
+ applyTheme();
+}
+
+function applyLanguage() {
+ document.documentElement.lang = language;
+ const L = labels[language];
+
+ const ids = [
+  "mainTitle","mainSubtitle","headerTagline","langButton",
+  "navHome","navServices","navHelplines","navComments","welcomeTitle",
+  "welcomeText","heroTagline","statOfficial","statBilingual",
+  "servicesTitle","servicesSubtitle","helplineTitle","helplineSubtitle",
+  "commentTitle","commentSubtitle","commentButton","clearCommentsButton",
+  "recentTitle","commentNote","disclaimerTitle","disclaimerText",
+  "creatorTitle","creatorSubtitle","creatorMessage","creatorThanks",
+  "footerText","footerGuide"
+ ];
+
+ ids.forEach(id => {
+  document.getElementById(id).textContent = L[id];
+ });
+
+ document.getElementById("statServices").textContent = L.statServices.replace("{count}", services.length);
+ document.getElementById("searchBox").placeholder = L.search;
+ document.getElementById("visitorName").placeholder = L.name;
+ document.getElementById("visitorComment").placeholder = L.feedback;
+
+ applyTheme();
+ renderCategories();
+ renderServices();
+ renderHelplines();
+ showComments();
+}
+
+function toggleLanguage() {
+ language = language === "kn" ? "en" : "kn";
+ try {
+  localStorage.setItem("janaseva360Lang", language);
+ } catch {}
+ applyLanguage();
+}
+
+
+function renderCategories() {
+ const bar = document.getElementById("categoryBar");
+ const cats = labels[language].categories;
+
+ bar.innerHTML = Object.entries(cats).map(([key, label]) => `
+  <button type="button" class="cat-btn ${activeCategory === key ? "active" : ""}" onclick="setCategory('${key}')">
+   ${escapeHtml(label)}
+  </button>
+ `).join("");
+}
+
+function setCategory(cat) {
+ activeCategory = cat;
+ renderCategories();
+ renderServices();
+}
+
+function clearSearch() {
+ document.getElementById("searchBox").value = "";
+ renderServices();
+}
+
+function resetFilters() {
+ activeCategory = "all";
+ document.getElementById("searchBox").value = "";
+ renderCategories();
+ renderServices();
+}
+
+function renderServices() {
+ const rawValue = document.getElementById("searchBox").value;
+ const query = rawValue.trim().toLowerCase();
+ const clearBtn = document.getElementById("clearSearchBtn");
+ clearBtn.classList.toggle("hidden", !rawValue.length);
+
+ const grid = document.getElementById("serviceGrid");
+ const L = labels[language];
+
+ const filtered = services.filter(s => {
+  const matchesCat = activeCategory === "all" || s.category === activeCategory;
+  if (!matchesCat) return false;
+  if (!query) return true;
+  return (
+   s.kn.toLowerCase().includes(query) ||
+   s.en.toLowerCase().includes(query) ||
+   s.id.toLowerCase().includes(query) ||
+   s.purpose.kn.toLowerCase().includes(query) ||
+   s.purpose.en.toLowerCase().includes(query)
+  );
+ });
+
+ if (!filtered.length) {
+  grid.innerHTML = `
+   <div style="grid-column:1/-1;text-align:center;padding:20px">
+    <p>${escapeHtml(L.noResults)}</p>
+    <button type="button" onclick="resetFilters()">${escapeHtml(L.resetFilters)}</button>
+   </div>`;
+  return;
+ }
+
+ grid.innerHTML = filtered.map(s => {
+  const catLabel = L.categories[s.category] || "";
+  return `
+   <div class="service-card">
+    <div>
+     <div class="card-top">
+      <div class="service-icon">${escapeHtml(s.icon)}</div>
+      <span class="cat-badge">${escapeHtml(catLabel)}</span>
+     </div>
+     <h3>${escapeHtml(language === "kn" ? s.kn : s.en)}</h3>
+     <p class="service-desc">${escapeHtml(getText(s.purpose))}</p>
+    </div>
+    <button type="button" onclick="showDetails('${s.id}')">
+     ${escapeHtml(L.details)} →
+    </button>
+   </div>
+  `;
+ }).join("");
+}
+
+function renderHelplines() {
+ const grid = document.getElementById("helplineGrid");
+ grid.innerHTML = helplines.map(h => `
+  <div class="helpline-item">
+   <strong>${escapeHtml(language === "kn" ? h.kn : h.en)}</strong>
+   <a href="tel:${escapeHtml(h.number)}">${escapeHtml(h.number)}</a>
+  </div>
+ `).join("");
+}
+
+function getSafeServiceUrl(rawUrl) {
+ try {
+  const parsed = new URL(rawUrl);
+  return parsed.protocol === "https:" ? parsed : null;
+ } catch {
+  return null;
+ }
+}
+
+function updateChecklistProgress(total) {
+ const checked = document.querySelectorAll("#modalBody .doc-check:checked").length;
+ const badge = document.getElementById("docProgress");
+ if (badge) {
+  badge.textContent = labels[language].docsProgress
+   .replace("{done}", checked)
+   .replace("{total}", total);
+ }
+}
+
+function showDetails(id) {
+ const data = services.find(s => s.id === id);
+ if (!data) return;
+
+ const L = labels[language];
+ const safeUrl = getSafeServiceUrl(data.url);
+ if (!safeUrl) {
+  alert(L.invalidUrl);
+  return;
+ }
+
+ const title = language === "kn" ? data.kn : data.en;
+ const purpose = getText(data.purpose);
+ const docs = getText(data.docs);
+ const steps = getText(data.steps);
+ const tip = getText(data.tip);
+
+ document.getElementById("modalTitle").textContent = `${data.icon} ${title}`;
+ document.getElementById("modalBody").innerHTML = `
+  <h3>${escapeHtml(L.purpose)}</h3>
+  <p>${escapeHtml(purpose)}</p>
+
+  <div class="modal-section-head">
+   <h3>${escapeHtml(L.docs)}</h3>
+   <span class="progress-pill" id="docProgress"></span>
+  </div>
+  <ul class="checklist">
+   ${docs.map(d => `
+    <li>
+     <label>
+      <input type="checkbox" class="doc-check" onchange="updateChecklistProgress(${docs.length})">
+      <span>${escapeHtml(d)}</span>
+     </label>
+    </li>
+   `).join("")}
+  </ul>
+
+  <h3>${escapeHtml(L.steps)}</h3>
+  <div class="steps">
+   <ol>
+    ${steps.map(s => `<li>${escapeHtml(s)}</li>`).join("")}
+   </ol>
+  </div>
+
+  <div class="tip">
+   <b>${escapeHtml(L.tip)}:</b>
+   <p style="margin:6px 0 0">${escapeHtml(tip)}</p>
+  </div>
+
+  <div class="modal-actions">
+   <button type="button" class="secondary-btn" onclick="closeModal()">${escapeHtml(L.backBtn)}</button>
+   <a class="official-link" href="${escapeHtml(safeUrl.href)}" target="_blank" rel="noopener noreferrer">
+    ${escapeHtml(L.official)}
+   </a>
+   <button type="button" class="secondary-btn" onclick="printDetails()">${escapeHtml(L.printBtn)}</button>
+   <button type="button" class="secondary-btn" onclick="openServiceTab('${data.id}')">${escapeHtml(L.openTabBtn)}</button>
+  </div>
+ `;
+
+ updateChecklistProgress(docs.length);
+ document.getElementById("serviceModal").classList.remove("hidden");
+ document.body.classList.add("modal-open");
+}
+
+function closeModal() {
+ document.getElementById("serviceModal").classList.add("hidden");
+ document.body.classList.remove("modal-open");
+}
+
+function handleModalBackdrop(event) {
+ if (event.target.id === "serviceModal") {
+  closeModal();
+ }
+}
+
+function printDetails() {
+ window.print();
+}
+
+function openServiceTab(id) {
+ const data = services.find(s => s.id === id);
+ if (!data) return;
+
+ const L = labels[language];
+ const safeUrl = getSafeServiceUrl(data.url);
+ if (!safeUrl) {
+  alert(L.invalidUrl);
+  return;
+ }
+
+ const newTab = window.open("", "_blank");
+ if (!newTab) {
+  alert(L.popupBlocked);
+  return;
+ }
+
+ const title = language === "kn" ? data.kn : data.en;
+ const purpose = getText(data.purpose);
+ const docs = getText(data.docs);
+ const steps = getText(data.steps);
+ const tip = getText(data.tip);
+
+ newTab.document.write(`
+ <!DOCTYPE html>
+ <html lang="${language}">
+ <head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <title>${escapeHtml(title)} | JANASEVA 360</title>
+ <style>
+  * { box-sizing: border-box; }
+  body { font-family: "Segoe UI", Arial, sans-serif; background: ${isDark ? "#0f172a" : "#eef5fc"}; color: ${isDark ? "#f1f5f9" : "#1e293b"}; padding: 16px; line-height: 1.7; margin: 0; }
+  .container { max-width: 800px; margin: 20px auto; background: ${isDark ? "#1e293b" : "#ffffff"}; padding: 26px; border-radius: 16px; border: 1px solid ${isDark ? "#334155" : "#cbd5e1"}; box-shadow: 0 8px 24px rgba(15,23,42,0.12); }
+  .top-bar { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 16px; }
+  .nav-btn { cursor: pointer; background: ${isDark ? "#263449" : "#f4f8ff"}; color: ${isDark ? "#f1f5f9" : "#1e293b"}; border: 1px solid ${isDark ? "#334155" : "#cbd5e1"}; padding: 9px 15px; border-radius: 10px; font-size: 14px; font-weight: 700; }
+  .nav-btn:hover { opacity: 0.9; }
+  h1, h2 { color: ${isDark ? "#93c5fd" : "#102a56"}; }
+  .steps { background: ${isDark ? "#263449" : "#f4f8ff"}; border: 1px solid ${isDark ? "#334155" : "#cbd5e1"}; padding: 14px 24px; border-radius: 10px; }
+  .tip { background: ${isDark ? "#064e3b" : "#ecfdf5"}; color: ${isDark ? "#d1fae5" : "#065f46"}; padding: 15px; border-radius: 10px; margin-top: 20px; }
+  .official-link { display: block; width: 100%; background: #0f766e; color: #fff; text-align: center; padding: 14px; margin-top: 20px; border-radius: 10px; text-decoration: none; font-weight: bold; }
+  .official-link:hover { opacity: 0.92; }
+  @media print { .top-bar { display: none; } body { background: #fff; color: #000; } .container { box-shadow: none; border: none; } }
+ </style>
+ </head>
+ <body>
+  <div class="container">
+   <div class="top-bar">
+    <button type="button" class="nav-btn" onclick="goBack()">${escapeHtml(L.backBtn)}</button>
+    <button type="button" class="nav-btn" onclick="window.print()">${escapeHtml(L.printBtn)}</button>
+   </div>
+   <h1>${escapeHtml(data.icon)} ${escapeHtml(title)}</h1>
+   <h2>${escapeHtml(L.purpose)}</h2>
+   <p>${escapeHtml(purpose)}</p>
+   <h2>${escapeHtml(L.docs)}</h2>
+   <ul>${docs.map(d => `<li>${escapeHtml(d)}</li>`).join("")}</ul>
+   <h2>${escapeHtml(L.steps)}</h2>
+   <div class="steps"><ol>${steps.map(s => `<li>${escapeHtml(s)}</li>`).join("")}</ol></div>
+   <div class="tip"><b>${escapeHtml(L.tip)}:</b><p style="margin:6px 0 0">${escapeHtml(tip)}</p></div>
+   <a class="official-link" href="${escapeHtml(safeUrl.href)}" target="_blank" rel="noopener noreferrer">${escapeHtml(L.official)}</a>
+   <p style="text-align:center;margin-top:24px;color:${isDark ? "#cbd5e1" : "#475569"}">JANASEVA 360 | Independent Government Information Guide</p>
+  </div>
+  <script>
+   function goBack() {
+    if (window.opener && !window.opener.closed) {
+     window.opener.focus();
+     window.close();
+    } else if (window.history.length > 1) {
+     window.history.back();
+    } else {
+     window.close();
+    }
+   }
+  <\/script>
+ </body>
+ </html>
+ `);
+
+ newTab.document.close();
+}
+
+
+// Set this to the deployed Cloudflare Worker URL. Keep the Gemini key only in Worker secrets.
+const JANASEVA_AI_ENDPOINT = "PASTE_YOUR_CLOUDFLARE_WORKER_URL_HERE";
+
+function showPage(page) {
+ const pages = {
+  home: ["homeDashboard"],
+  services: ["services"],
+  jobs: ["jobsPage"],
+  career: ["careerPage"],
+  scholarships: ["scholarshipsPage"]
+ };
+ ["homeDashboard","services","jobsPage","careerPage","scholarshipsPage"].forEach(id => {
+  const el = document.getElementById(id);
+  if (el) el.classList.toggle("hidden", !(pages[page] || pages.home).includes(id));
+ });
+ ["helplines","comments"].forEach(id => {
+  const el = document.getElementById(id);
+  if (el) el.classList.toggle("hidden", page !== "home");
+ });
+ const disclaimer = document.querySelector(".disclaimer");
+ if (disclaimer) disclaimer.classList.toggle("hidden", page !== "home");
+ if (page === "services") renderServices();
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function collectAIForm(type) {
+ if (type === "jobs") return {
+  name: document.getElementById("jobName").value.trim(),
+  age: document.getElementById("jobAge").value,
+  place: document.getElementById("jobPlace").value.trim(),
+  jobType: document.getElementById("jobType").value
+ };
+ if (type === "career") return {
+  name: document.getElementById("careerName").value.trim(),
+  age: document.getElementById("careerAge").value,
+  desiredCareer: document.getElementById("careerGoal").value.trim()
+ };
+ return {
+  name: document.getElementById("scholarName").value.trim(),
+  age: document.getElementById("scholarAge").value,
+  qualification: document.getElementById("scholarQualification").value.trim()
+ };
+}
+
+async function submitAIForm(event, type) {
+ event.preventDefault();
+ const status = document.getElementById(type + "Status");
+ const result = document.getElementById(type + "Result");
+ const submit = event.submitter;
+ const data = collectAIForm(type);
+ if (JANASEVA_AI_ENDPOINT.includes("PASTE_YOUR_")) {
+  status.textContent = "AI backend is not configured yet. Follow SETUP_KN.md and add your deployed Worker URL to JANASEVA_AI_ENDPOINT.";
+  result.classList.add("hidden");
+  return;
+ }
+ status.textContent = "Gemini AI is preparing your recommendation. Please wait...";
+ result.classList.add("hidden");
+ if (submit) submit.disabled = true;
+ try {
+  const response = await fetch(JANASEVA_AI_ENDPOINT, {
+   method:"POST", headers:{"Content-Type":"application/json"},
+   body:JSON.stringify({type, data, language})
+  });
+  const payload = await response.json().catch(() => ({}));
+  if (!response.ok) throw new Error(payload.error || "AI request failed. Please try again.");
+  result.textContent = payload.answer || "No recommendation was returned. Please try again.";
+  result.classList.remove("hidden");
+  status.textContent = "Gemini AI response generated. Please verify important details with official sources.";
+ } catch (error) {
+  status.textContent = "Unable to connect to Gemini AI: " + (error.message || "Please try again later.");
+ } finally {
+  if (submit) submit.disabled = false;
+ }
+}
+
+document.addEventListener("keydown", e => {
+ if (e.key === "Escape") {
+  closeModal();
+ }
+});
+
+function getStoredComments() {
+ try {
+  const parsed = JSON.parse(localStorage.getItem("janaseva360Comments") || "[]");
+  return Array.isArray(parsed) ? parsed : [];
+ } catch {
+  return [];
+ }
+}
+
+function addComment() {
+ const name = document.getElementById("visitorName").value.trim();
+ const comment = document.getElementById("visitorComment").value.trim();
+ const L = labels[language];
+
+ if (!name || !comment) {
+  alert(L.missing);
+  return;
+ }
+
+ let comments = getStoredComments();
+
+ comments.unshift({
+  name:name,
+  comment:comment,
+  date:new Date().toLocaleDateString()
+ });
+
+ comments = comments.slice(0,30);
+
+ try {
+  localStorage.setItem("janaseva360Comments",JSON.stringify(comments));
+ } catch {
+  // Ignore storage errors in restricted browsing modes
+ }
+
+ document.getElementById("visitorName").value = "";
+ document.getElementById("visitorComment").value = "";
+
+ alert(L.success);
+
+ showComments();
+}
+
+function clearComments() {
+ if (!confirm(labels[language].confirmClear)) return;
+ try {
+  localStorage.removeItem("janaseva360Comments");
+ } catch {}
+ showComments();
+}
+
+function showComments() {
+ const comments = getStoredComments();
+ const list = document.getElementById("commentList");
+ const clearBtn = document.getElementById("clearCommentsButton");
+ clearBtn.classList.toggle("hidden", !comments.length);
+
+ if (!comments.length) {
+  list.textContent = labels[language].empty;
+  return;
+ }
+
+ list.replaceChildren();
+
+ comments.forEach(c => {
+  const card = document.createElement("div");
+  card.className = "comment";
+
+  const name = document.createElement("strong");
+  name.textContent = "🌟 " + (c.name || "");
+
+  const date = document.createElement("small");
+  date.textContent = " • " + (c.date || "");
+
+  const message = document.createElement("p");
+  message.textContent = c.comment || "";
+
+  card.append(name,date,message);
+  list.appendChild(card);
+ });
+}
+
+applyLanguage();
+showPage("home");
+
+</script>
+
+</body>
+</html>
