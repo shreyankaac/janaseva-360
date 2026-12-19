@@ -3,9 +3,16 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#1d4ed8">
+<meta property="og:type" content="website">
+<meta property="og:title" content="JANASEVA 360 | Citizen Services, Jobs & Scholarships">
+<meta property="og:description" content="Explore Indian government services, private services, jobs, scholarships and application guidance in Kannada and English.">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://api.web3forms.com" crossorigin>
 
-<meta name="description" content="JANASEVA 360 - Citizen services, jobs, AI career guidance and scholarships in Kannada and English.">
-<title>JANASEVA 360 | Citizen Services, Jobs & Career Guidance</title>
+<meta name="description" content="JANASEVA 360 - Bilingual Kannada & English guide to Indian & Karnataka government services, required documents, application steps, and official portals.">
+<title>JANASEVA 360 | Government Services, Jobs & Scholarships</title>
 
 <style>
 :root {
@@ -50,8 +57,7 @@ body {
   margin: 0;
   font-family: "Segoe UI", Arial, sans-serif;
   background:
-    linear-gradient(rgba(238, 245, 252, 0.84), rgba(238, 245, 252, 0.90)),
-    url('hero-bg.jpg') center / cover fixed no-repeat;
+    linear-gradient(rgba(238, 245, 252, 0.96), rgba(238, 245, 252, 0.98));
   background-color: var(--bg);
   color: var(--text);
   line-height: 1.65;
@@ -60,15 +66,13 @@ body {
 
 body.dark {
   background:
-    linear-gradient(rgba(15, 23, 42, 0.86), rgba(15, 23, 42, 0.92)),
-    url('hero-bg.jpg') center / cover fixed no-repeat;
+    linear-gradient(rgba(15, 23, 42, 0.96), rgba(15, 23, 42, 0.98));
   background-color: var(--bg);
 }
 
 header {
   background:
-    linear-gradient(135deg, rgba(15, 23, 42, 0.72), rgba(29, 78, 216, 0.56), rgba(14, 165, 233, 0.50)),
-    url('hero-bg.jpg') center 62% / cover no-repeat;
+    linear-gradient(135deg, #0f172a, #1d4ed8, #0e7490);
   color: #ffffff;
   text-align: center;
   padding: 54px 18px 44px;
@@ -159,12 +163,39 @@ nav a:hover {
 }
 
 .hero {
-  background: var(--surface);
-  border: 1px solid var(--border);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: linear-gradient(rgba(7, 18, 38, 0.62), rgba(7, 18, 38, 0.72)), url("hero-bg.webp") center 48% / cover no-repeat;
+  border: 1px solid rgba(255, 255, 255, 0.24);
   border-radius: 18px;
-  padding: 26px 22px;
+  padding: clamp(34px, 6vw, 64px) 22px;
   text-align: center;
   box-shadow: var(--shadow);
+  color: #ffffff;
+  min-height: 270px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.hero .section-title,
+.hero p {
+  color: #ffffff;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.7);
+}
+
+.hero .subtitle { color: #f1f5f9; }
+
+.hero .stat-chip {
+  color: #ffffff;
+  background: rgba(15, 23, 42, 0.58);
+  border: 1px solid rgba(255, 255, 255, 0.38);
+  backdrop-filter: blur(5px);
+}
+
+@media (max-width: 600px) {
+  .hero { background-position: center; min-height: 250px; padding: 32px 16px; }
 }
 
 .stats-row {
@@ -376,7 +407,7 @@ button:hover { opacity: 0.92; }
   box-shadow: var(--shadow);
 }
 
-.comments input, .comments textarea {
+.comments input, .comments textarea, .comments select {
   width: 100%;
   padding: 13px;
   border: 1px solid var(--border);
@@ -385,6 +416,26 @@ button:hover { opacity: 0.92; }
   border-radius: 10px;
   margin: 8px 0;
   font-size: 15px;
+  font-family: inherit;
+}
+
+.comments .rating-label {
+  display: block;
+  margin-top: 12px;
+  font-weight: 700;
+  color: var(--primary-dark);
+}
+
+.comments .feedback-status {
+  min-height: 24px;
+  margin: 12px 0 0;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.comments button:disabled {
+  opacity: .65;
+  cursor: wait;
 }
 
 .comment-actions {
@@ -618,6 +669,24 @@ main, section[id] {
 
 .official-link:hover { opacity: 0.92; }
 
+
+/* JANASEVA 360 expansion: private services, careers, scholarships and application hub */
+.feature-section { margin-top: 30px; padding: 24px; border: 1px solid var(--border); border-radius: 18px; background: var(--surface); box-shadow: var(--shadow); }
+.feature-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px; margin-top:18px; }
+.feature-card { padding:18px; border:1px solid var(--border); border-radius:14px; background:var(--surface-soft); display:flex; flex-direction:column; gap:8px; }
+.feature-card h3 { margin:0; color:var(--primary-dark); font-size:17px; }
+.feature-card p { margin:0; color:var(--muted); font-size:13.5px; flex:1; }
+.feature-card a { display:inline-block; text-decoration:none; color:white; background:var(--primary); border-radius:9px; padding:9px 12px; text-align:center; font-weight:700; }
+.feature-note { color:var(--muted); font-size:13px; }
+.career-form { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:12px; margin-top:16px; }
+.career-form label { display:flex; flex-direction:column; gap:6px; font-weight:600; color:var(--text); }
+.career-form select,.career-form input { width:100%; padding:12px; border:1px solid var(--border); border-radius:10px; color:var(--text); background:var(--surface-soft); font:inherit; }
+.career-result { margin-top:16px; padding:16px; border-radius:12px; border:1px solid var(--border); background:var(--surface-soft); }
+.career-result:empty { display:none; }
+.career-result ul { margin-bottom:0; }
+.quick-link { display:block; padding:12px; border:1px solid var(--border); border-radius:11px; text-decoration:none; color:var(--primary-dark); background:var(--surface-soft); font-weight:650; }
+.quick-link:hover { border-color:var(--primary); }
+
 @media(max-width:600px) {
   nav a { margin: 4px; display: inline-block; }
   header { padding: 30px 12px; }
@@ -643,22 +712,11 @@ main, section[id] {
     display: none !important;
   }
 }
-
-/* JANASEVA 360 AI pages */
-.home-choice-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;margin:24px 0}
-.home-choice{display:flex;flex-direction:column;gap:8px;text-align:left;background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:16px;padding:22px;box-shadow:var(--shadow);cursor:pointer;min-height:150px;transition:transform .2s,border-color .2s}
-.home-choice:hover{transform:translateY(-3px);border-color:var(--primary)}
-.home-choice .choice-icon{font-size:32px}.home-choice strong{font-size:19px;color:var(--primary-dark)}.home-choice span:last-child{color:var(--muted);font-size:14px}
-.ai-page{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:24px;margin:20px 0;box-shadow:var(--shadow)}
-.ai-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;max-width:760px;margin:18px auto}
-.ai-field{display:flex;flex-direction:column;gap:6px}.ai-field.full{grid-column:1/-1}.ai-field label{font-weight:700;color:var(--text)}
-.ai-field input,.ai-field select{width:100%;padding:12px 13px;border:1px solid var(--border);border-radius:10px;background:var(--surface);color:var(--text);font:inherit}
-.ai-submit,.ai-back{border:0;border-radius:10px;padding:12px 18px;font-weight:700;cursor:pointer}.ai-submit{background:var(--primary);color:#fff}.ai-back{background:var(--surface-soft);color:var(--text);border:1px solid var(--border)}
-.ai-result{white-space:pre-wrap;line-height:1.75;background:var(--surface-soft);border:1px solid var(--border);border-radius:12px;padding:18px;margin-top:18px;overflow-wrap:anywhere}
-.ai-status{color:var(--muted);font-size:14px;margin-top:12px}.ai-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
-@media(max-width:650px){.ai-form{grid-template-columns:1fr}.ai-field.full{grid-column:auto}.ai-page{padding:17px}}
-
 </style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebSite","name":"JANASEVA 360","description":"Bilingual public information guide for government services, jobs, scholarships and online applications in India","inLanguage":["kn","en"]}
+</script>
+<!-- Google Search Console: after publishing on your own domain, add the verification meta tag supplied by Search Console inside <head>, or verify via your domain DNS provider. -->
 </head>
 
 <body>
@@ -683,13 +741,14 @@ main, section[id] {
 </header>
 
 <nav>
-  <a href="#home" id="navHome" onclick="showPage('home');return false;">🏠 Home</a>
-  <a href="#services" id="navServices" onclick="showPage('services');return false;">📄 Services</a>
-  <a href="#jobs" onclick="showPage('jobs');return false;">💼 Jobs</a>
-  <a href="#career" onclick="showPage('career');return false;">🧭 Career Plan</a>
-  <a href="#scholarships" onclick="showPage('scholarships');return false;">🎓 Scholarships</a>
-  <a href="#helplines" id="navHelplines" onclick="showPage('home');document.getElementById('helplines').scrollIntoView();return false;">📞 Helplines</a>
-  <a href="#comments" id="navComments" onclick="showPage('home');document.getElementById('comments').scrollIntoView();return false;">💬 Feedback</a>
+  <a href="#home" id="navHome">🏠 Home</a>
+  <a href="#services" id="navServices">📄 Services</a>
+  <a href="#privateServices" id="navPrivate">🏢 Private</a>
+  <a href="#career" id="navCareer">💼 Careers</a>
+  <a href="#scholarships" id="navScholarships">🎓 Scholarships</a>
+  <a href="#applications" id="navApplications">📝 Apply</a>
+  <a href="#helplines" id="navHelplines">📞 Helplines</a>
+  <a href="#comments" id="navComments">💬 Feedback</a>
 </nav>
 
 <main class="container" id="home">
@@ -708,57 +767,6 @@ main, section[id] {
     <span class="stat-chip" id="statOfficial">🔒 ಅಧಿಕೃತ ಪೋರ್ಟಲ್ ಲಿಂಕ್‌ಗಳು</span>
     <span class="stat-chip" id="statBilingual">🌐 ಕನ್ನಡ & English</span>
   </div>
-</section>
-
-<section id="homeDashboard">
-  <h2 class="section-title">Explore JANASEVA 360</h2>
-  <p class="subtitle">Choose a service to continue. AI recommendations are generated from the details you provide.</p>
-  <div class="home-choice-grid">
-    <button class="home-choice" type="button" onclick="showPage('services')"><span class="choice-icon">📄</span><strong>Services</strong><span>Government services, documents, application steps and official links.</span></button>
-    <button class="home-choice" type="button" onclick="showPage('jobs')"><span class="choice-icon">💼</span><strong>Jobs</strong><span>Find job opportunities suited to your age, location and preferences.</span></button>
-    <button class="home-choice" type="button" onclick="showPage('career')"><span class="choice-icon">🧭</span><strong>Career Plan</strong><span>Explore education paths, courses, exams and skills for your goal.</span></button>
-    <button class="home-choice" type="button" onclick="showPage('scholarships')"><span class="choice-icon">🎓</span><strong>Scholarships</strong><span>Discover scholarships that may match your qualification and age.</span></button>
-  </div>
-</section>
-
-<section id="jobsPage" class="ai-page hidden">
-  <button class="ai-back" type="button" onclick="showPage('home')">← Back to Home</button>
-  <h2 class="section-title">💼 AI Job Finder</h2>
-  <p class="subtitle">Enter your details to get job suggestions from Gemini AI.</p>
-  <form class="ai-form" onsubmit="submitAIForm(event,'jobs')">
-    <div class="ai-field"><label for="jobName">Name</label><input id="jobName" maxlength="70" required autocomplete="name" placeholder="Enter your name"></div>
-    <div class="ai-field"><label for="jobAge">Age</label><input id="jobAge" type="number" min="14" max="100" required placeholder="Enter your age"></div>
-    <div class="ai-field"><label for="jobPlace">Place / District</label><input id="jobPlace" maxlength="100" required placeholder="e.g. Kundapura, Udupi"></div>
-    <div class="ai-field"><label for="jobType">Preferred Job Type (optional)</label><select id="jobType"><option value="Any suitable job">Any suitable job</option><option>Government</option><option>Private</option><option>Work from home</option><option>Part-time</option><option>Apprenticeship</option></select></div>
-    <div class="ai-field full"><button class="ai-submit" type="submit">✨ Find Suitable Jobs</button></div>
-  </form>
-  <div id="jobsStatus" class="ai-status" aria-live="polite"></div><div id="jobsResult" class="ai-result hidden"></div>
-</section>
-
-<section id="careerPage" class="ai-page hidden">
-  <button class="ai-back" type="button" onclick="showPage('home')">← Back to Home</button>
-  <h2 class="section-title">🧭 AI Career Plan</h2>
-  <p class="subtitle">Tell us your goal and Gemini AI will suggest a learning and career route.</p>
-  <form class="ai-form" onsubmit="submitAIForm(event,'career')">
-    <div class="ai-field"><label for="careerName">Name</label><input id="careerName" maxlength="70" required autocomplete="name" placeholder="Enter your name"></div>
-    <div class="ai-field"><label for="careerAge">Age</label><input id="careerAge" type="number" min="10" max="100" required placeholder="Enter your age"></div>
-    <div class="ai-field full"><label for="careerGoal">Desired Career</label><input id="careerGoal" maxlength="120" required placeholder="e.g. Doctor, Teacher, Software Developer"></div>
-    <div class="ai-field full"><button class="ai-submit" type="submit">✨ Create My Career Plan</button></div>
-  </form>
-  <div id="careerStatus" class="ai-status" aria-live="polite"></div><div id="careerResult" class="ai-result hidden"></div>
-</section>
-
-<section id="scholarshipsPage" class="ai-page hidden">
-  <button class="ai-back" type="button" onclick="showPage('home')">← Back to Home</button>
-  <h2 class="section-title">🎓 AI Scholarship Finder</h2>
-  <p class="subtitle">Find scholarship options that may match your profile.</p>
-  <form class="ai-form" onsubmit="submitAIForm(event,'scholarships')">
-    <div class="ai-field"><label for="scholarName">Name</label><input id="scholarName" maxlength="70" required autocomplete="name" placeholder="Enter your name"></div>
-    <div class="ai-field"><label for="scholarAge">Age</label><input id="scholarAge" type="number" min="5" max="100" required placeholder="Enter your age"></div>
-    <div class="ai-field full"><label for="scholarQualification">Qualification / Current Class</label><input id="scholarQualification" maxlength="120" required placeholder="e.g. 10th, PUC, Diploma, Degree"></div>
-    <div class="ai-field full"><button class="ai-submit" type="submit">✨ Find Matching Scholarships</button></div>
-  </form>
-  <div id="scholarshipsStatus" class="ai-status" aria-live="polite"></div><div id="scholarshipsResult" class="ai-result hidden"></div>
 </section>
 
 <section id="services">
@@ -784,6 +792,75 @@ main, section[id] {
 
 </section>
 
+
+<section class="feature-section" id="privateServices">
+  <h2 class="section-title" id="privateTitle">🏢 Private Services & Platforms</h2>
+  <p class="subtitle" id="privateSubtitle">Explore established private platforms. Check terms, fees and authenticity before sharing personal information.</p>
+  <div class="feature-grid" id="privateGrid"></div>
+</section>
+
+<section class="feature-section" id="career">
+  <h2 class="section-title" id="careerTitle">💼 Jobs & Career Guidance</h2>
+  <p class="subtitle" id="careerSubtitle">Explore job search, skill development and career planning resources.</p>
+  <div class="feature-grid" id="jobGrid"></div>
+  <div class="career-result" id="careerIntro"></div>
+  <h3 id="careerAssistantTitle">🤖 AI Career Guidance Assistant</h3>
+  <p class="feature-note" id="careerAssistantNote">This on-page assistant gives rule-based suggestions from your answers. It is not a live AI service and does not guarantee admission or employment.</p>
+  <div class="career-form">
+    <label><span id="careerQualificationLabel">Your qualification</span>
+      <select id="careerQualification">
+        <option value="school">10th / SSLC</option><option value="puc">12th / PUC</option><option value="iti">ITI</option><option value="diploma">Diploma</option><option value="degree">Degree</option><option value="pg">Postgraduate</option><option value="other">Other / Skill-based</option>
+      </select>
+    </label>
+    <label><span id="careerInterestLabel">Your interest</span>
+      <select id="careerInterest">
+        <option value="government">Government jobs</option><option value="technology">IT / Technology</option><option value="business">Business / Self-employment</option><option value="healthcare">Healthcare</option><option value="finance">Banking / Finance</option><option value="creative">Design / Creative work</option>
+      </select>
+    </label>
+    <label><span id="careerLocationLabel">Preferred work location (optional)</span>
+      <input id="careerLocation" maxlength="60" placeholder="e.g. Karnataka / Remote">
+    </label>
+  </div>
+  <div style="margin-top:14px"><button type="button" onclick="runCareerGuide()" id="careerButton">Get Career Suggestions</button></div>
+  <div class="career-result" id="careerResult" aria-live="polite"></div>
+</section>
+
+<section class="feature-section" id="scholarships">
+  <h2 class="section-title" id="scholarshipTitle">🎓 Scholarships & Student Support</h2>
+  <p class="subtitle" id="scholarshipSubtitle">Check eligibility, current application windows and deadlines on the official portals.</p>
+  <div class="feature-grid" id="scholarshipGrid"></div>
+</section>
+
+<section class="feature-section" id="verifiedHub">
+ <h2 class="section-title">🔎 Real & Verified Information</h2>
+ <p class="feature-note">Only records marked verified by an administrator are displayed here. Always open the official source and confirm the latest notification.</p>
+ <div id="verifiedJobs"><h3>Jobs</h3><p>Loading verified records…</p></div>
+ <div id="verifiedCareers"><h3>Career plans</h3><p>Loading verified records…</p></div>
+ <div id="verifiedScholarships"><h3>Scholarships</h3><p>Loading verified records…</p></div>
+ <details style="margin-top:20px"><summary style="cursor:pointer;font-weight:700">Admin – manage verified information</summary>
+  <p class="feature-note">Admin token is checked by the Cloudflare Worker. Never share it or place it in public source code.</p>
+  <div class="career-form">
+   <label>Admin token<input id="adminToken" type="password" autocomplete="current-password" placeholder="Cloudflare ADMIN_TOKEN"></label>
+   <label>Record type<select id="adminType"><option value="jobs">Jobs</option><option value="careers">Career plan</option><option value="scholarships">Scholarship</option></select></label>
+   <label>Title / name<input id="adminTitle" maxlength="160" placeholder="Record title"></label>
+   <label>Qualification / eligibility<input id="adminEligibility" maxlength="300" placeholder="Eligibility"></label>
+   <label>Location / state<input id="adminLocation" maxlength="120" placeholder="Karnataka / India"></label>
+   <label>Last date (optional)<input id="adminDeadline" type="date"></label>
+   <label>Official HTTPS source URL<input id="adminSource" type="url" placeholder="https://official.gov.in/..."></label>
+   <label>Verification<select id="adminStatus"><option value="pending">Save as pending (not public)</option><option value="verified">Publish as verified</option></select></label>
+  </div>
+  <div style="margin-top:12px"><button type="button" onclick="saveAdminRecord()">Save record</button> <button type="button" onclick="loadVerifiedData()">Refresh public records</button></div>
+  <p id="adminStatusMessage" class="feature-note" aria-live="polite"></p>
+ </details>
+</section>
+
+<section class="feature-section" id="applications">
+  <h2 class="section-title" id="applicationTitle">📝 Online Applications</h2>
+  <p class="subtitle" id="applicationSubtitle">Open trusted application portals and follow each department's current instructions.</p>
+  <div class="feature-grid" id="applicationGrid"></div>
+  <p class="feature-note" id="applicationNote">JANASEVA 360 does not collect application fees or submit forms on behalf of government departments. Always confirm the domain and pay only through the official portal.</p>
+</section>
+
 <section class="helplines" id="helplines">
   <h2 class="section-title" id="helplineTitle">📞 Important Helplines</h2>
   <p class="subtitle" id="helplineSubtitle">Quick toll-free & citizen support numbers</p>
@@ -801,11 +878,22 @@ main, section[id] {
     Share your experience with us!
   </p>
 
-  <input id="visitorName" maxlength="50"
+  <input id="visitorName" maxlength="50" autocomplete="name" required
     placeholder="Enter your name">
 
-  <textarea id="visitorComment" rows="4" maxlength="500"
+  <label class="rating-label" for="visitorRating" id="ratingLabel">⭐ Rate your experience</label>
+  <select id="visitorRating" required>
+    <option value="5">⭐⭐⭐⭐⭐ - Excellent</option>
+    <option value="4">⭐⭐⭐⭐ - Very good</option>
+    <option value="3">⭐⭐⭐ - Good</option>
+    <option value="2">⭐⭐ - Fair</option>
+    <option value="1">⭐ - Needs improvement</option>
+  </select>
+
+  <textarea id="visitorComment" rows="4" maxlength="500" required
     placeholder="Write your feedback or suggestion..."></textarea>
+  <input type="checkbox" id="feedbackBotcheck" name="botcheck" tabindex="-1" aria-hidden="true" style="display:none">
+  <p id="feedbackStatus" class="feedback-status" role="status" aria-live="polite"></p>
 
   <div class="comment-actions">
     <button type="button" onclick="addComment()" id="commentButton">
@@ -1480,6 +1568,10 @@ const labels = {
    themeLight:"☀️ ಲೈಟ್ ಮೋಡ್",
    navHome:"🏠 ಮುಖಪುಟ",
    navServices:"📄 ಸೇವೆಗಳು",
+   navPrivate:"🏢 ಖಾಸಗಿ",
+   navCareer:"💼 ಉದ್ಯೋಗ",
+   navScholarships:"🎓 ವಿದ್ಯಾರ್ಥಿವೇತನ",
+   navApplications:"📝 ಅರ್ಜಿ",
    navHelplines:"📞 ಸಹಾಯವಾಣಿ",
    navComments:"💬 ಅಭಿಪ್ರಾಯ",
    welcomeTitle:"JANASEVA 360 ಗೆ ಸ್ವಾಗತ!",
@@ -1497,7 +1589,7 @@ const labels = {
    commentButton:"✉️ ಅಭಿಪ್ರಾಯ ಸಲ್ಲಿಸಿ",
    clearCommentsButton:"🗑️ ಎಲ್ಲಾ ಅಳಿಸಿ",
    recentTitle:"🌟 ಇತ್ತೀಚಿನ ಅಭಿಪ್ರಾಯಗಳು",
-   commentNote:"ನಿಮ್ಮ ಅಭಿಪ್ರಾಯ ಈ ಬ್ರೌಸರ್‌ನಲ್ಲಿ ಮಾತ್ರ ಉಳಿಯುತ್ತದೆ. ಸಾರ್ವಜನಿಕವಾಗಿ ಹಂಚಿಕೊಳ್ಳುವುದಿಲ್ಲ.",
+   commentNote:"ನಿಮ್ಮ ಅಭಿಪ್ರಾಯ ಇಮೇಲ್ ಮೂಲಕ ನಮಗೆ ಕಳುಹಿಸಲಾಗುತ್ತದೆ ಮತ್ತು ಈ ಬ್ರೌಸರ್‌ನಲ್ಲಿಯೂ ಉಳಿಯುತ್ತದೆ.",
    disclaimerTitle:"⚠️ ಪ್ರಮುಖ ಸೂಚನೆ",
    disclaimerText:"JANASEVA 360 ಸ್ವತಂತ್ರ ಮಾಹಿತಿ ಮಾರ್ಗದರ್ಶಿಯಾಗಿದೆ. ಇದು ಅಧಿಕೃತ ಸರ್ಕಾರಿ ವೆಬ್‌ಸೈಟ್ ಅಥವಾ ಸರ್ಕಾರಿ ಇಲಾಖೆಯಲ್ಲ. ಇಲ್ಲಿ ನೀಡಿರುವ ಮಾಹಿತಿ ಸಾಮಾನ್ಯ ಮಾರ್ಗದರ್ಶನಕ್ಕಾಗಿ ಮಾತ್ರ. ಸರ್ಕಾರಿ ನಿಯಮಗಳು, ಅರ್ಹತೆ, ದಾಖಲೆಗಳು, ಶುಲ್ಕ ಮತ್ತು ಕೊನೆಯ ದಿನಾಂಕಗಳು ಬದಲಾಗಬಹುದು. ಅರ್ಜಿ ಸಲ್ಲಿಸುವ ಮೊದಲು ಅಧಿಕೃತ ಸರ್ಕಾರಿ ಪೋರ್ಟಲ್‌ನಲ್ಲಿ ಪರಿಶೀಲಿಸಿ.",
    creatorTitle:"🌱 ನಮ್ಮ ನಿರ್ಮಾತೃಗಳು",
@@ -1544,6 +1636,10 @@ const labels = {
    themeLight:"☀️ Light Mode",
    navHome:"🏠 Home",
    navServices:"📄 Services",
+   navPrivate:"🏢 Private",
+   navCareer:"💼 Careers",
+   navScholarships:"🎓 Scholarships",
+   navApplications:"📝 Apply",
    navHelplines:"📞 Helplines",
    navComments:"💬 Feedback",
    welcomeTitle:"Welcome to JANASEVA 360!",
@@ -1561,7 +1657,7 @@ const labels = {
    commentButton:"✉️ Submit Feedback",
    clearCommentsButton:"🗑️ Clear All",
    recentTitle:"🌟 Recent Feedback",
-   commentNote:"Feedback is stored locally in this browser. It is not publicly shared.",
+   commentNote:"Your feedback is emailed to us and also saved in this browser. It is not automatically published publicly.",
    disclaimerTitle:"⚠️ Important Disclaimer",
    disclaimerText:"JANASEVA 360 is an independent information guide and is not an official government website or government department. Information is provided for general guidance only. Government rules, eligibility, documents, fees and deadlines may change. Always verify the latest details on the relevant official government portal before applying.",
    creatorTitle:"🌱 Meet the Creators",
@@ -1629,13 +1725,85 @@ function toggleTheme() {
  applyTheme();
 }
 
+
+const privateResources = [
+ {icon:"💼",kn:"Naukri – ಖಾಸಗಿ ಉದ್ಯೋಗಗಳು",en:"Naukri – Private Jobs",descKn:"ಖಾಸಗಿ ವಲಯದ ಉದ್ಯೋಗ ಹುಡುಕಾಟ ಮತ್ತು ಪ್ರೊಫೈಲ್ ನಿರ್ಮಾಣ.",descEn:"Private-sector job search and profile building.",url:"https://www.naukri.com/"},
+ {icon:"🔗",kn:"LinkedIn Jobs",en:"LinkedIn Jobs",descKn:"ಉದ್ಯೋಗಗಳು, ವೃತ್ತಿಪರ ಸಂಪರ್ಕ ಮತ್ತು ಕೌಶಲ್ಯ ಪ್ರದರ್ಶನ.",descEn:"Jobs, professional networking and skill profiles.",url:"https://www.linkedin.com/jobs/"},
+ {icon:"🔎",kn:"Indeed India",en:"Indeed India",descKn:"ವಿವಿಧ ಸಂಸ್ಥೆಗಳ ಉದ್ಯೋಗ ಪ್ರಕಟಣೆಗಳನ್ನು ಹುಡುಕಿ.",descEn:"Search job listings from different employers.",url:"https://in.indeed.com/"},
+ {icon:"🏢",kn:"Apna – ಸ್ಥಳೀಯ ಉದ್ಯೋಗಗಳು",en:"Apna – Local Jobs",descKn:"ಭಾರತದ ವಿವಿಧ ನಗರಗಳ ಉದ್ಯೋಗ ಅವಕಾಶಗಳನ್ನು ಅನ್ವೇಷಿಸಿ.",descEn:"Explore job opportunities across Indian cities.",url:"https://apna.co/"}
+];
+const jobResources = [
+ {icon:"🇮🇳",kn:"National Career Service",en:"National Career Service",descKn:"ಉದ್ಯೋಗ ಹುಡುಕಾಟ, ವೃತ್ತಿ ಸಲಹೆ ಮತ್ತು ಕೌಶಲ್ಯ ತರಬೇತಿ.",descEn:"Job search, career counselling and skill training.",url:"https://www.ncs.gov.in/"},
+ {icon:"🧑‍💻",kn:"Skill India Digital",en:"Skill India Digital",descKn:"ಕೌಶಲ್ಯ ತರಬೇತಿ ಮತ್ತು ಕಲಿಕಾ ಅವಕಾಶಗಳು.",descEn:"Skill training and learning opportunities.",url:"https://www.skillindiadigital.gov.in/"},
+ {icon:"🏛️",kn:"UPSC ಅಧಿಕೃತ ವೆಬ್‌ಸೈಟ್",en:"UPSC Official Website",descKn:"ಕೇಂದ್ರ ಸಾರ್ವಜನಿಕ ಸೇವಾ ಆಯ್ಕೆ ಪರೀಕ್ಷೆಗಳ ಮಾಹಿತಿ.",descEn:"Information about Union public service examinations.",url:"https://upsc.gov.in/"},
+ {icon:"📢",kn:"SSC ಅಧಿಕೃತ ವೆಬ್‌ಸೈಟ್",en:"SSC Official Website",descKn:"SSC ನೇಮಕಾತಿ ಅಧಿಸೂಚನೆಗಳು ಮತ್ತು ಪರೀಕ್ಷಾ ಮಾಹಿತಿ.",descEn:"SSC recruitment notices and examination information.",url:"https://ssc.gov.in/"}
+];
+const scholarshipResources = [
+ {icon:"🇮🇳",kn:"National Scholarship Portal",en:"National Scholarship Portal",descKn:"ಕೇಂದ್ರ ಸರ್ಕಾರದ ವಿದ್ಯಾರ್ಥಿವೇತನಗಳ ಮಾಹಿತಿ ಮತ್ತು ಅರ್ಜಿ.",descEn:"Information and applications for central scholarships.",url:"https://scholarships.gov.in/"},
+ {icon:"🎓",kn:"Karnataka SSP",en:"Karnataka SSP",descKn:"ಕರ್ನಾಟಕದ ವಿದ್ಯಾರ್ಥಿವೇತನ ಯೋಜನೆಗಳ ಪೋರ್ಟಲ್.",descEn:"Karnataka scholarship scheme portal.",url:"https://ssp.postmatric.karnataka.gov.in/"},
+ {icon:"📚",kn:"Vidyasiri ಮಾಹಿತಿ",en:"Vidyasiri Information",descKn:"ಯೋಜನೆಯ ಪ್ರಸ್ತುತ ಅರ್ಹತೆ ಮತ್ತು ಅರ್ಜಿ ವಿವರಗಳನ್ನು ಪರಿಶೀಲಿಸಿ.",descEn:"Check current scheme eligibility and application details.",url:"https://bcwd.karnataka.gov.in/"}
+];
+const applicationResources = [
+ {icon:"🪪",kn:"Seva Sindhu",en:"Seva Sindhu",descKn:"ಕರ್ನಾಟಕದ ನಾಗರಿಕ ಸೇವೆಗಳು ಮತ್ತು ಆನ್‌ಲೈನ್ ಅರ್ಜಿಗಳು.",descEn:"Karnataka citizen services and online applications.",url:"https://sevasindhu.karnataka.gov.in/"},
+ {icon:"📜",kn:"Nadakacheri / Atalji Janasnehi Kendra",en:"Nadakacheri",descKn:"ಲಭ್ಯವಿರುವ ಪ್ರಮಾಣಪತ್ರ ಮತ್ತು ಕಂದಾಯ ಸೇವೆಗಳು.",descEn:"Available certificate and revenue services.",url:"https://nadakacheri.karnataka.gov.in/"},
+ {icon:"🛂",kn:"Passport Seva",en:"Passport Seva",descKn:"ಪಾಸ್‌ಪೋರ್ಟ್ ಅರ್ಜಿ ಮತ್ತು ಅಪಾಯಿಂಟ್‌ಮೆಂಟ್.",descEn:"Passport applications and appointments.",url:"https://www.passportindia.gov.in/"},
+ {icon:"🚗",kn:"Parivahan",en:"Parivahan",descKn:"ಚಾಲನಾ ಪರವಾನಗಿ ಮತ್ತು ವಾಹನ ಸೇವೆಗಳು.",descEn:"Driving licence and vehicle services.",url:"https://parivahan.gov.in/"}
+];
+function makeFeatureCards(targetId, items) {
+ const root=document.getElementById(targetId); if(!root) return;
+ root.replaceChildren();
+ items.forEach(item=>{
+  const card=document.createElement("article"); card.className="feature-card";
+  const heading=document.createElement("h3"); heading.textContent=item.icon+" "+item[language];
+  const desc=document.createElement("p"); desc.textContent=language==="kn"?item.descKn:item.descEn;
+  const link=document.createElement("a"); link.href=item.url; link.target="_blank"; link.rel="noopener noreferrer"; link.textContent=language==="kn"?"ಅಧಿಕೃತ / ವೆಬ್‌ಸೈಟ್ ತೆರೆಯಿರಿ ↗":"Open website ↗";
+  card.append(heading,desc,link); root.append(card);
+ });
+}
+function renderExtraSections(){
+ const copy={
+  kn:{privateTitle:"🏢 ಖಾಸಗಿ ಸೇವೆಗಳು ಮತ್ತು ಪ್ಲಾಟ್‌ಫಾರ್ಮ್‌ಗಳು",privateSubtitle:"ಪ್ರಸಿದ್ಧ ಖಾಸಗಿ ಪ್ಲಾಟ್‌ಫಾರ್ಮ್‌ಗಳನ್ನು ಅನ್ವೇಷಿಸಿ. ವೈಯಕ್ತಿಕ ಮಾಹಿತಿ ಹಂಚುವ ಮೊದಲು ಶುಲ್ಕ, ನಿಯಮ ಮತ್ತು ನೈಜತೆಯನ್ನು ಪರಿಶೀಲಿಸಿ.",careerTitle:"💼 ಉದ್ಯೋಗ ಮತ್ತು ವೃತ್ತಿ ಮಾರ್ಗದರ್ಶನ",careerSubtitle:"ಉದ್ಯೋಗ ಹುಡುಕಾಟ, ಕೌಶಲ್ಯ ಅಭಿವೃದ್ಧಿ ಮತ್ತು ವೃತ್ತಿ ಯೋಜನೆ ಸಂಪನ್ಮೂಲಗಳನ್ನು ಅನ್ವೇಷಿಸಿ.",careerAssistantTitle:"🤖 AI ವೃತ್ತಿ ಮಾರ್ಗದರ್ಶನ ಸಹಾಯಕ",careerAssistantNote:"ನಿಮ್ಮ ಉತ್ತರಗಳ ಆಧಾರದ ಮೇಲೆ ಈ ಪುಟದಲ್ಲೇ ನಿಯಮಾಧಾರಿತ ಸಲಹೆ ನೀಡುತ್ತದೆ. ಇದು ನೇರ AI ಸೇವೆಯಲ್ಲ; ಉದ್ಯೋಗ ಅಥವಾ ಪ್ರವೇಶದ ಖಾತರಿ ನೀಡುವುದಿಲ್ಲ.",careerQualificationLabel:"ನಿಮ್ಮ ವಿದ್ಯಾರ್ಹತೆ",careerInterestLabel:"ನಿಮ್ಮ ಆಸಕ್ತಿ",careerLocationLabel:"ಆದ್ಯತೆಯ ಕೆಲಸದ ಸ್ಥಳ (ಐಚ್ಛಿಕ)",careerButton:"ವೃತ್ತಿ ಸಲಹೆ ಪಡೆಯಿರಿ",scholarshipTitle:"🎓 ವಿದ್ಯಾರ್ಥಿವೇತನ ಮತ್ತು ವಿದ್ಯಾರ್ಥಿ ಸಹಾಯ",scholarshipSubtitle:"ಅರ್ಹತೆ, ಅರ್ಜಿ ಅವಧಿ ಮತ್ತು ಕೊನೆಯ ದಿನಾಂಕಗಳನ್ನು ಅಧಿಕೃತ ಪೋರ್ಟಲ್‌ನಲ್ಲಿ ಪರಿಶೀಲಿಸಿ.",applicationTitle:"📝 ಆನ್‌ಲೈನ್ ಅರ್ಜಿಗಳು",applicationSubtitle:"ನಂಬಿಕಸ್ಥ ಅರ್ಜಿ ಪೋರ್ಟಲ್ ತೆರೆಯಿರಿ ಮತ್ತು ಇಲಾಖೆಯ ಪ್ರಸ್ತುತ ಸೂಚನೆಗಳನ್ನು ಅನುಸರಿಸಿ.",applicationNote:"JANASEVA 360 ಅರ್ಜಿ ಶುಲ್ಕ ಸಂಗ್ರಹಿಸುವುದಿಲ್ಲ ಅಥವಾ ಸರ್ಕಾರಿ ಇಲಾಖೆಯ ಪರವಾಗಿ ಅರ್ಜಿ ಸಲ್ಲಿಸುವುದಿಲ್ಲ. ಡೊಮೇನ್ ಪರಿಶೀಲಿಸಿ, ಅಧಿಕೃತ ಪೋರ್ಟಲ್‌ನಲ್ಲೇ ಪಾವತಿ ಮಾಡಿ."},
+  en:{privateTitle:"🏢 Private Services & Platforms",privateSubtitle:"Explore established private platforms. Check fees, terms and authenticity before sharing personal information.",careerTitle:"💼 Jobs & Career Guidance",careerSubtitle:"Explore job search, skill development and career planning resources.",careerAssistantTitle:"🤖 AI Career Guidance Assistant",careerAssistantNote:"This on-page assistant gives rule-based suggestions from your answers. It is not a live AI service and does not guarantee admission or employment.",careerQualificationLabel:"Your qualification",careerInterestLabel:"Your interest",careerLocationLabel:"Preferred work location (optional)",careerButton:"Get Career Suggestions",scholarshipTitle:"🎓 Scholarships & Student Support",scholarshipSubtitle:"Check eligibility, application windows and deadlines on the official portals.",applicationTitle:"📝 Online Applications",applicationSubtitle:"Open trusted application portals and follow each department's current instructions.",applicationNote:"JANASEVA 360 does not collect application fees or submit forms for government departments. Confirm the domain and pay only through the official portal."}
+ }[language];
+ Object.entries(copy).forEach(([id,value])=>{const el=document.getElementById(id);if(el)el.textContent=value;});
+ makeFeatureCards("privateGrid",privateResources); makeFeatureCards("jobGrid",jobResources); makeFeatureCards("scholarshipGrid",scholarshipResources); makeFeatureCards("applicationGrid",applicationResources);
+ const q=document.getElementById("careerQualification"),i=document.getElementById("careerInterest");
+ if(q&&i){
+  q.options[0].text=language==="kn"?"10ನೇ ತರಗತಿ / SSLC":"10th / SSLC";q.options[1].text=language==="kn"?"12ನೇ ತರಗತಿ / PUC":"12th / PUC";q.options[2].text="ITI";q.options[3].text=language==="kn"?"ಡಿಪ್ಲೊಮಾ":"Diploma";q.options[4].text=language==="kn"?"ಪದವಿ":"Degree";q.options[5].text=language==="kn"?"ಸ್ನಾತಕೋತ್ತರ":"Postgraduate";q.options[6].text=language==="kn"?"ಇತರೆ / ಕೌಶಲ್ಯ ಆಧಾರಿತ":"Other / Skill-based";
+  const opts=language==="kn"?["ಸರ್ಕಾರಿ ಉದ್ಯೋಗ","ಐಟಿ / ತಂತ್ರಜ್ಞಾನ","ವ್ಯವಹಾರ / ಸ್ವಯಂ ಉದ್ಯೋಗ","ಆರೋಗ್ಯ ಸೇವೆ","ಬ್ಯಾಂಕಿಂಗ್ / ಹಣಕಾಸು","ವಿನ್ಯಾಸ / ಸೃಜನಾತ್ಮಕ ಕೆಲಸ"]:["Government jobs","IT / Technology","Business / Self-employment","Healthcare","Banking / Finance","Design / Creative work"];
+  [...i.options].forEach((o,n)=>o.text=opts[n]);
+ }
+ const loc=document.getElementById("careerLocation"); if(loc)loc.placeholder=language==="kn"?"ಉದಾ. ಕರ್ನಾಟಕ / Remote":"e.g. Karnataka / Remote";
+}
+function runCareerGuide(){
+ const qualification=document.getElementById("careerQualification").value;
+ const interest=document.getElementById("careerInterest").value;
+ const location=document.getElementById("careerLocation").value.trim();
+ const result=document.getElementById("careerResult"); result.replaceChildren();
+ const kn=language==="kn";
+ const title=document.createElement("h3"); title.textContent=kn?"ನಿಮ್ಮ ಮುಂದಿನ ಹಂತಗಳು":"Suggested next steps"; result.append(title);
+ const suggestions={
+  government: qualification==="school"||qualification==="puc"?["Check eligibility for state and central entry-level recruitment.","Build Kannada/English, reasoning and basic computer skills.","Track notifications only on official recruitment websites."]:["Shortlist roles based on your degree/diploma subject and age eligibility.","Prepare aptitude, reasoning and subject knowledge.","Track UPSC, SSC, state PSC and department recruitment notices."],
+  technology:["Choose a learning path: programming, web development, data or IT support.","Build 2–3 practical projects and publish a portfolio.","Use reputable training resources and verify course fees and placement claims."],
+  business:["Identify a product or service and validate local demand.","Learn basic accounting, digital marketing and customer service.","Check official MSME and state entrepreneurship resources before applying for schemes."],
+  healthcare:["Explore recognised courses and institutions for your qualification.","Verify accreditation, registration and clinical requirements.","Compare course duration, fees and eligibility before admission."],
+  finance:["Strengthen quantitative aptitude, reasoning and computer skills.","Explore bank recruitment and recognised finance/accounting courses.","Check exam notices and eligibility on official bank or recruitment sites."],
+  creative:["Choose a focus such as graphic design, UI/UX, video or content.","Create a portfolio with 3–5 sample projects.","Learn the tools used in your target role and apply through verified company sites."]
+ }[interest];
+ const intro=document.createElement("p");
+ const qualNames={school:"10th / SSLC",puc:"12th / PUC",iti:"ITI",diploma:"Diploma",degree:"Degree",pg:"Postgraduate",other:"Other / skill-based"};
+ intro.textContent=(kn?"ನೀವು ಆಯ್ಕೆ ಮಾಡಿದ ವಿದ್ಯಾರ್ಹತೆ: ":"Qualification selected: ")+(qualNames[qualification]||qualification)+(location?(kn?" • ಸ್ಥಳ: ":" • Location: ")+location:""); result.append(intro);
+ const ul=document.createElement("ul"); suggestions.forEach(line=>{const li=document.createElement("li");li.textContent=kn?({"Check eligibility for state and central entry-level recruitment.":"ರಾಜ್ಯ ಮತ್ತು ಕೇಂದ್ರದ ಪ್ರವೇಶ ಹಂತದ ನೇಮಕಾತಿ ಅರ್ಹತೆ ಪರಿಶೀಲಿಸಿ.","Build Kannada/English, reasoning and basic computer skills.":"ಕನ್ನಡ/ಇಂಗ್ಲಿಷ್, ತಾರ್ಕಿಕತೆ ಮತ್ತು ಮೂಲ ಕಂಪ್ಯೂಟರ್ ಕೌಶಲ್ಯ ಬೆಳೆಸಿಕೊಳ್ಳಿ.","Track notifications only on official recruitment websites.":"ಅಧಿಕೃತ ನೇಮಕಾತಿ ವೆಬ್‌ಸೈಟ್‌ಗಳಲ್ಲೇ ಅಧಿಸೂಚನೆ ಗಮನಿಸಿ."}[line]||line):line;ul.append(li);}); result.append(ul);
+ const note=document.createElement("p");note.className="feature-note";note.textContent=kn?"ಇದು ಸಾಮಾನ್ಯ ಮಾರ್ಗದರ್ಶನ ಮಾತ್ರ. ಅರ್ಹತೆ, ಪರೀಕ್ಷಾ ದಿನಾಂಕ ಮತ್ತು ನೇಮಕಾತಿ ವಿವರಗಳನ್ನು ಸಂಬಂಧಿತ ಅಧಿಕೃತ ಸಂಸ್ಥೆಯಲ್ಲಿ ಪರಿಶೀಲಿಸಿ.":"This is general guidance only. Verify eligibility, exam dates and recruitment details with the relevant official organisation.";result.append(note);
+}
+
 function applyLanguage() {
  document.documentElement.lang = language;
  const L = labels[language];
 
  const ids = [
   "mainTitle","mainSubtitle","headerTagline","langButton",
-  "navHome","navServices","navHelplines","navComments","welcomeTitle",
+  "navHome","navServices","navPrivate","navCareer","navScholarships","navApplications","navHelplines","navComments","welcomeTitle",
   "welcomeText","heroTagline","statOfficial","statBilingual",
   "servicesTitle","servicesSubtitle","helplineTitle","helplineSubtitle",
   "commentTitle","commentSubtitle","commentButton","clearCommentsButton",
@@ -1654,6 +1822,7 @@ function applyLanguage() {
  document.getElementById("visitorComment").placeholder = L.feedback;
 
  applyTheme();
+ renderExtraSections();
  renderCategories();
  renderServices();
  renderHelplines();
@@ -1886,6 +2055,13 @@ function openServiceTab(id) {
  <head>
  <meta charset="UTF-8">
  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#1d4ed8">
+<meta property="og:type" content="website">
+<meta property="og:title" content="JANASEVA 360 | Citizen Services, Jobs & Scholarships">
+<meta property="og:description" content="Explore Indian government services, private services, jobs, scholarships and application guidance in Kannada and English.">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://api.web3forms.com" crossorigin>
  <title>${escapeHtml(title)} | JANASEVA 360</title>
  <style>
   * { box-sizing: border-box; }
@@ -1901,7 +2077,11 @@ function openServiceTab(id) {
   .official-link:hover { opacity: 0.92; }
   @media print { .top-bar { display: none; } body { background: #fff; color: #000; } .container { box-shadow: none; border: none; } }
  </style>
- </head>
+ <script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebSite","name":"JANASEVA 360","description":"Bilingual public information guide for government services, jobs, scholarships and online applications in India","inLanguage":["kn","en"]}
+</script>
+<!-- Google Search Console: after publishing on your own domain, add the verification meta tag supplied by Search Console inside <head>, or verify via your domain DNS provider. -->
+</head>
  <body>
   <div class="container">
    <div class="top-bar">
@@ -1938,81 +2118,35 @@ function openServiceTab(id) {
  newTab.document.close();
 }
 
-
-// Set this to the deployed Cloudflare Worker URL. Keep the Gemini key only in Worker secrets.
-const JANASEVA_AI_ENDPOINT = "https://janaseva-360-ai.taru33813.workers.dev";
-
-function showPage(page) {
- const pages = {
-  home: ["homeDashboard"],
-  services: ["services"],
-  jobs: ["jobsPage"],
-  career: ["careerPage"],
-  scholarships: ["scholarshipsPage"]
- };
- ["homeDashboard","services","jobsPage","careerPage","scholarshipsPage"].forEach(id => {
-  const el = document.getElementById(id);
-  if (el) el.classList.toggle("hidden", !(pages[page] || pages.home).includes(id));
- });
- ["helplines","comments"].forEach(id => {
-  const el = document.getElementById(id);
-  if (el) el.classList.toggle("hidden", page !== "home");
- });
- const disclaimer = document.querySelector(".disclaimer");
- if (disclaimer) disclaimer.classList.toggle("hidden", page !== "home");
- if (page === "services") renderServices();
- window.scrollTo({top:0,behavior:"smooth"});
-}
-
-function collectAIForm(type) {
- if (type === "jobs") return {
-  name: document.getElementById("jobName").value.trim(),
-  age: document.getElementById("jobAge").value,
-  place: document.getElementById("jobPlace").value.trim(),
-  jobType: document.getElementById("jobType").value
- };
- if (type === "career") return {
-  name: document.getElementById("careerName").value.trim(),
-  age: document.getElementById("careerAge").value,
-  desiredCareer: document.getElementById("careerGoal").value.trim()
- };
- return {
-  name: document.getElementById("scholarName").value.trim(),
-  age: document.getElementById("scholarAge").value,
-  qualification: document.getElementById("scholarQualification").value.trim()
- };
-}
-
-async function submitAIForm(event, type) {
- event.preventDefault();
- const status = document.getElementById(type + "Status");
- const result = document.getElementById(type + "Result");
- const submit = event.submitter;
- const data = collectAIForm(type);
- if (JANASEVA_AI_ENDPOINT.includes("PASTE_YOUR_")) {
-  status.textContent = "AI backend is not configured yet. Follow SETUP_KN.md and add your deployed Worker URL to JANASEVA_AI_ENDPOINT.";
-  result.classList.add("hidden");
-  return;
- }
- status.textContent = "Gemini AI is preparing your recommendation. Please wait...";
- result.classList.add("hidden");
- if (submit) submit.disabled = true;
- try {
-  const response = await fetch(JANASEVA_AI_ENDPOINT, {
-   method:"POST", headers:{"Content-Type":"application/json"},
-   body:JSON.stringify({type, data, language})
-  });
-  const payload = await response.json().catch(() => ({}));
-  if (!response.ok) throw new Error(payload.error || "AI request failed. Please try again.");
-  result.textContent = payload.answer || "No recommendation was returned. Please try again.";
-  result.classList.remove("hidden");
-  status.textContent = "Gemini AI response generated. Please verify important details with official sources.";
- } catch (error) {
-  status.textContent = "Unable to connect to Gemini AI: " + (error.message || "Please try again later.");
- } finally {
-  if (submit) submit.disabled = false;
+const JANASEVA_WORKER = "https://janaseva-360-ai.taru33813.workers.dev";
+async function loadVerifiedData(){
+ const targets={jobs:"verifiedJobs",careers:"verifiedCareers",scholarships:"verifiedScholarships"};
+ for(const [type,id] of Object.entries(targets)){
+  const root=document.getElementById(id); if(!root) continue;
+  try{
+   const res=await fetch(`${JANASEVA_WORKER}/api/data?type=${type}`);
+   const data=await res.json(); if(!res.ok) throw new Error(data.error||"Load failed");
+   const records=data[type]||[]; root.replaceChildren();
+   const h=document.createElement("h3"); h.textContent=type==="jobs"?"Jobs":type==="careers"?"Career plans":"Scholarships"; root.append(h);
+   if(!records.length){const p=document.createElement("p");p.textContent=language==="kn"?"ಇನ್ನೂ ಪರಿಶೀಲಿಸಿದ ದಾಖಲೆಗಳಿಲ್ಲ.":"No verified records yet.";root.append(p);continue;}
+   records.forEach(item=>{const card=document.createElement("article");card.className="feature-card";const title=document.createElement("h4");title.textContent=item.title||item.name||item.career||"Information";const detail=document.createElement("p");detail.textContent=[item.eligibility,item.location,item.lastDate?`Last date: ${item.lastDate}`:""].filter(Boolean).join(" • ");const link=document.createElement("a");link.href=item.source||"#";link.target="_blank";link.rel="noopener noreferrer";link.textContent=language==="kn"?"ಅಧಿಕೃತ ಮೂಲ ತೆರೆಯಿರಿ ↗":"Open official source ↗";card.append(title,detail,link);root.append(card);});
+  }catch(e){root.innerHTML="<p>Verified information is temporarily unavailable. Please try again later.</p>";}
  }
 }
+async function saveAdminRecord(){
+ const message=document.getElementById("adminStatusMessage");
+ const token=document.getElementById("adminToken").value.trim();
+ const type=document.getElementById("adminType").value;
+ const title=document.getElementById("adminTitle").value.trim();
+ const sourceUrl=document.getElementById("adminSource").value.trim();
+ if(!token||!title||!sourceUrl){message.textContent="Enter admin token, title and official HTTPS source URL.";return;}
+ if(!/^https:\/\//i.test(sourceUrl)){message.textContent="Source URL must begin with https://";return;}
+ const item={title,eligibility:document.getElementById("adminEligibility").value.trim(),location:document.getElementById("adminLocation").value.trim(),lastDate:document.getElementById("adminDeadline").value,officialLink:sourceUrl};
+ message.textContent="Saving…";
+ try{const res=await fetch(`${JANASEVA_WORKER}/api/admin/items`,{method:"POST",headers:{"Content-Type":"application/json","Authorization":`Bearer ${token}`},body:JSON.stringify({type,item,status:document.getElementById("adminStatus").value})});const data=await res.json();if(!res.ok)throw new Error(data.error||"Save failed");message.textContent=data.message||"Saved.";await loadVerifiedData();}
+ catch(e){message.textContent=e.message;}
+}
+document.addEventListener("DOMContentLoaded",loadVerifiedData);
 
 document.addEventListener("keydown", e => {
  if (e.key === "Escape") {
@@ -2029,38 +2163,64 @@ function getStoredComments() {
  }
 }
 
-function addComment() {
- const name = document.getElementById("visitorName").value.trim();
- const comment = document.getElementById("visitorComment").value.trim();
+async function addComment() {
+ const nameField = document.getElementById("visitorName");
+ const commentField = document.getElementById("visitorComment");
+ const ratingField = document.getElementById("visitorRating");
+ const honeypotField = document.getElementById("feedbackBotcheck");
+ const submitButton = document.getElementById("commentButton");
+ const status = document.getElementById("feedbackStatus");
+ const name = nameField.value.trim();
+ const comment = commentField.value.trim();
+ const rating = ratingField.value;
  const L = labels[language];
 
+ if (honeypotField.checked) return;
  if (!name || !comment) {
-  alert(L.missing);
+  status.textContent = L.missing;
+  (!name ? nameField : commentField).focus();
   return;
  }
 
- let comments = getStoredComments();
-
- comments.unshift({
-  name:name,
-  comment:comment,
-  date:new Date().toLocaleDateString()
- });
-
- comments = comments.slice(0,30);
+ submitButton.disabled = true;
+ submitButton.textContent = language === "kn" ? "ಕಳುಹಿಸಲಾಗುತ್ತಿದೆ..." : "Sending...";
+ status.textContent = "";
 
  try {
-  localStorage.setItem("janaseva360Comments",JSON.stringify(comments));
- } catch {
-  // Ignore storage errors in restricted browsing modes
+  const response = await fetch("https://api.web3forms.com/submit", {
+   method: "POST",
+   headers: { "Content-Type": "application/json", "Accept": "application/json" },
+   body: JSON.stringify({
+    access_key: "7b8b3192-6709-44ea-ad20-884df07817ed",
+    subject: "JANASEVA 360 - New Website Feedback",
+    from_name: "JANASEVA 360 Website Feedback",
+    name: name,
+    rating: rating + "/5",
+    message: comment,
+    botcheck: honeypotField.checked
+   })
+  });
+  const result = await response.json();
+  if (!response.ok || !result.success) {
+   throw new Error(result.message || "Unable to submit feedback.");
+  }
+
+  let comments = getStoredComments();
+  comments.unshift({ name:name, comment:comment, rating:rating, date:new Date().toLocaleDateString() });
+  comments = comments.slice(0,30);
+  try { localStorage.setItem("janaseva360Comments", JSON.stringify(comments)); } catch {}
+
+  nameField.value = "";
+  commentField.value = "";
+  ratingField.value = "5";
+  status.textContent = language === "kn" ? "ಧನ್ಯವಾದಗಳು! ನಿಮ್ಮ ಅಭಿಪ್ರಾಯ ಯಶಸ್ವಿಯಾಗಿ ಕಳುಹಿಸಲಾಗಿದೆ." : "Thank you! Your feedback was sent successfully.";
+  showComments();
+ } catch (error) {
+  status.textContent = language === "kn" ? "ಕಳುಹಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ದಯವಿಟ್ಟು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ." : "Could not send feedback. Please try again.";
+ } finally {
+  submitButton.disabled = false;
+  submitButton.textContent = L.commentButton;
  }
-
- document.getElementById("visitorName").value = "";
- document.getElementById("visitorComment").value = "";
-
- alert(L.success);
-
- showComments();
 }
 
 function clearComments() {
@@ -2096,14 +2256,15 @@ function showComments() {
 
   const message = document.createElement("p");
   message.textContent = c.comment || "";
+  const rating = document.createElement("small");
+  rating.textContent = c.rating ? " • ⭐ " + c.rating + "/5" : "";
 
-  card.append(name,date,message);
+  card.append(name,date,rating,message);
   list.appendChild(card);
  });
 }
 
 applyLanguage();
-showPage("home");
 
 </script>
 
